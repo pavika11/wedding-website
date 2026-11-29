@@ -68,14 +68,36 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Play only the opening one-second excerpt, then hold on its final frame.
+// Play the opening one-second excerpt with audio when the browser permits it.
 const openingVideo=document.querySelector('.opening-film-video');
+const videoSoundPrompt=document.getElementById('videoSoundPrompt');
 if(openingVideo){
+  openingVideo.muted=false;
+  openingVideo.volume=1;
+  const attemptSoundPlayback=()=>{
+    openingVideo.muted=false;
+    openingVideo.volume=1;
+    const playback=openingVideo.play();
+    if(playback&&typeof playback.then==='function'){
+      playback.then(()=>{
+        if(videoSoundPrompt)videoSoundPrompt.hidden=true;
+      }).catch(()=>{
+        // Browsers may block audible autoplay until the visitor taps.
+        if(videoSoundPrompt)videoSoundPrompt.hidden=false;
+      });
+    }
+  };
   openingVideo.addEventListener('loadedmetadata',()=>{
     openingVideo.currentTime=0;
-    const startPlayback=openingVideo.play();
-    if(startPlayback&&typeof startPlayback.catch==='function')startPlayback.catch(()=>{});
+    attemptSoundPlayback();
   },{once:true});
+  if(videoSoundPrompt){
+    videoSoundPrompt.addEventListener('click',()=>{
+      if(openingVideo.currentTime>=1)openingVideo.currentTime=0;
+      attemptSoundPlayback();
+      videoSoundPrompt.hidden=true;
+    });
+  }
   openingVideo.addEventListener('timeupdate',()=>{
     if(openingVideo.currentTime>=1){
       openingVideo.pause();
