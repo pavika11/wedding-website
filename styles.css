@@ -2347,3 +2347,128 @@ footer>p,.back-top{color:#e6d9bd!important}
  .curtain-tie-left{left:calc(50% - 24px)!important}
  .curtain-tie-right{right:calc(50% - 24px)!important}
 }
+
+
+/* Unified royal Indian wedding palette: ivory, deep maroon and antique gold */
+:root{
+ --ink:#432b25!important;
+ --paper:#f8f1e5!important;
+ --cream:#fffaf0!important;
+ --gold:#b78a43!important;
+ --antique-gold:#b78a43!important;
+ --gold-light:#e4c98f!important;
+ --muted:#806b5a!important;
+ --line:rgba(145,105,49,.32)!important;
+ --deep-maroon:#5b1e2d;
+ --silk-shadow:#32121d;
+}
+html,body{background:#f8f1e5!important;color:#432b25!important}
+.topbar{
+ background:rgba(91,30,45,.96)!important;
+ color:#fff8e9!important;
+ border-bottom:1px solid #c6a15d!important;
+}
+.topbar .monogram,.topbar .nav a,.topbar .sound-toggle{color:#fff4df!important}
+.topbar .monogram span,.topbar .sound-icon{color:#e4c98f!important}
+.nav.open{background:#5b1e2d!important}
+.nav.open a{color:#fff4df!important}
+.opening-film{background:#32121d!important}
+.opening-film-caption{color:#fff4df!important}
+.opening-film-caption b em{color:#e4c98f!important}
+.opening-film-caption>span,.opening-film-caption small,.opening-film-index{color:#e4c98f!important}
+.opening-film-cue{color:#e4c98f!important}
+#home.hero{
+ background:linear-gradient(145deg,#f8f1e5,#f2e6d3)!important;
+ color:#432b25!important;
+}
+#home .hero-image{
+ background:
+  radial-gradient(ellipse at 50% 45%,rgba(255,251,240,.99),rgba(248,239,221,.92) 58%,rgba(232,215,185,.65))!important;
+}
+#home .hero-shade{background:linear-gradient(180deg,rgba(91,30,45,.025),rgba(91,30,45,.08))!important}
+#home .hero-family{background:rgba(255,250,240,.97)!important;border-color:#b78a43!important}
+#home .hero-family strong{color:#5b1e2d!important}
+#home .hero-family span,#home .hero-index{color:#9b7134!important}
+#home .hero-family small,#home .hero-quote{color:#725849!important}
+#home .hero-family>b{color:#9a4b55!important;border-color:#c4a064!important;background:#fbf3e4!important}
+#home .scroll-cue{color:#8f682f!important}
+#home .scroll-cue i{background:#b78a43!important}
+#home:before{
+ border:2px solid #b78a43!important;
+ outline:1px solid rgba(183,138,67,.55)!important;
+ box-shadow:inset 0 0 0 6px rgba(255,250,240,.72),inset 0 0 0 8px rgba(183,138,67,.25)!important;
+}
+#home:after{color:#a94e60!important}
+.events,.rsvp{
+ background:#f8f1e5!important;color:#432b25!important;
+ position:relative!important;
+ box-shadow:inset 0 0 0 1px rgba(183,138,67,.72),inset 0 0 0 7px rgba(183,138,67,.09)!important;
+}
+.events:before,.rsvp:before{
+ content:"";position:absolute;inset:17px;pointer-events:none;z-index:0;
+ border:1px solid rgba(183,138,67,.62);
+ outline:1px solid rgba(183,138,67,.22);outline-offset:5px;
+}
+.events>* ,.rsvp>*{position:relative;z-index:1}
+.section-mark{color:#9b7134!important;border-color:rgba(183,138,67,.45)!important}
+.eyebrow,.timeline-head .eyebrow,.venues-heading .eyebrow{color:#9b7134!important}
+.section-heading h2,.timeline-head h2,.venues-heading h2,.rsvp h2,
+.function-card h3,.venue-card h3{color:#5b1e2d!important}
+.section-heading h2 em,.timeline-head h2 em,.venues-heading h2 em,.rsvp h2 em{color:#a65b62!important}
+.heading-note,.timeline-head>p:last-child{color:#806b5a!important}
+.function-card,.venue-card,.rsvp-form{
+ background:#fffaf0!important;
+ border:1px solid #c2a064!important;
+ outline:1px solid rgba(183,138,67,.35)!important;
+ outline-offset:-6px!important;
+ box-shadow:0 12px 30px rgba(70,39,25,.08)!important;
+ color:#432b25!important;
+}
+.function-card:before,.venue-card:before{color:#a94e60!important}
+.function-card .timeline-date,.function-card .function-attire,
+.function-number,.venue-card>span,.venue-card a{color:#9b7134!important}
+.function-card .function-rule{color:#a94e60!important}
+.function-time,.function-place,.function-overline,.event-desc,.venue-card p,.venue-card blockquote{color:#806b5a!important}
+.function-card .function-card-art{border-bottom:1px solid rgba(183,138,67,.55)!important}
+.scratch-card{border:1px solid #b78a43!important;outline:1px solid rgba(183,138,67,.3)!important;outline-offset:5px!important;background:#fffaf0!important}
+.scratch-under{color:#5b1e2d!important}
+.scratch-kicker,.scratch-under em{color:#9b7134!important}
+.scratch-under strong{color:#5b1e2d!important}
+.rsvp-copy,.rsvp-details>a:not(.whatsapp-button){color:#806b5a!important}
+.rsvp-form label,.rsvp-form legend{color:#76543d!important}
+.rsvp-form input,.rsvp-form textarea,.rsvp-form select{border-color:rgba(183,138,67,.55)!important;background:#fffdf7!important;color:#432b25!important}
+.rsvp-form fieldset{border-color:rgba(183,138,67,.55)!important}
+.whatsapp-button{background:#5b1e2d!important;border-color:#b78a43!important;color:#fff8e9!important}
+.whatsapp-button:hover{background:#742b3b!important;color:#fff8e9!important}
+.rsvp-contact{color:#806b5a!important}
+.rsvp-contact a{color:#8e642d!important}
+footer{
+ background:#5b1e2d!important;color:#fff4df!important;
+ border-top:2px solid #c6a15d!important;
+ box-shadow:inset 0 5px 0 rgba(228,201,143,.12)!important;
+}
+.footer-monogram,.footer-names{color:#fff4df!important}
+.footer-monogram i,.footer-names span{color:#e4c98f!important}
+footer>p,.back-top{color:#e7d5b6!important}
+@media(max-width:760px){
+ .events:before,.rsvp:before{inset:9px}
+ .topbar{background:rgba(91,30,45,.98)!important}
+ .nav.open{background:#5b1e2d!important}
+}
+
+/* Curtains stay closed at the centre until the invitation page enters view */
+.wedding-curtains{position:absolute;inset:0;z-index:9!important;pointer-events:none;overflow:hidden}
+.curtain-panel{
+ position:absolute;top:0;bottom:0;width:50%!important;
+ transition:transform 1.65s cubic-bezier(.72,0,.22,1)!important;
+ will-change:transform;
+}
+.curtain-left{left:0!important;right:auto!important;transform:translateX(0)!important}
+.curtain-right{right:0!important;left:auto!important;transform:translateX(0)!important}
+.wedding-curtains.curtains-open .curtain-left{transform:translateX(-101%)!important}
+.wedding-curtains.curtains-open .curtain-right{transform:translateX(101%)!important}
+.curtain-tie{z-index:10!important;transition:opacity .55s ease!important;opacity:1}
+.curtains-open .curtain-tie{opacity:0!important}
+@media(prefers-reduced-motion:reduce){
+ .curtain-panel{transition:none!important}
+}
