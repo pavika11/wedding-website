@@ -1300,3 +1300,29 @@ footer{background:#102f24;border-top:6px double #bd9254}
   .hero-family small{font-size:13px !important}
   .hero-family span{font-size:8px !important}
 }
+
+
+/* Opening page: full-frame video with a simple antique-gold border */
+.opening-film-art{
+  width:min(100%,1440px);
+  padding:0 !important;
+  border:2px solid #b88a4b !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  animation:opening-art-in 1.2s ease both;
+}
+.opening-film-art:before{content:none !important}
+.opening-film-video{
+  display:block;
+  width:100%;
+  height:min(72svh,820px);
+  min-height:300px;
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
+  border:0;
+}
+@media(max-width:760px){
+  .opening-film-art{width:100%;padding:0 !important}
+  .opening-film-video{height:auto;max-height:58svh;min-height:0;aspect-ratio:16 / 9;object-fit:contain}
+}
