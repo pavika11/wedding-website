@@ -108,6 +108,7 @@ if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=ne
     opened = true;
     curtains?.classList.add('curtains-open');
     section?.classList.add('invitation-opened');
+    document.body.classList.add('invitation-unlocked');
     button?.setAttribute('aria-label', 'Invitation opened');
     button?.classList.add('is-hidden');
     if (video) {
@@ -130,4 +131,25 @@ if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=ne
       if (event.pointerType === 'touch') openInvitation();
     });
   }
+})();
+
+
+// Reveal section titles gently as each page enters the viewport.
+(() => {
+  const titles = document.querySelectorAll(
+    'main > section:not(#opening) h2, main > section:not(#opening) h3'
+  );
+  titles.forEach((title, index) => {
+    title.classList.add('scroll-title');
+    title.style.setProperty('--title-delay', (index % 3) * 90 + 'ms');
+  });
+  const titleObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('title-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.18, rootMargin: '0px 0px -35px 0px' });
+  titles.forEach(title => titleObserver.observe(title));
 })();
