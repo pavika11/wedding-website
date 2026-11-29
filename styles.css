@@ -2653,3 +2653,20 @@ footer>p,.back-top{color:#e7d5b6!important}
 .venue-cards .venue-card p{
   margin:0!important;
 }
+
+
+/* Urban Village image in the single venue tile */
+.venue-cards .venue-photo{
+  display:block!important;
+  width:100%!important;
+  height:260px!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  margin:0 0 26px!important;
+}
+.venue-cards .venue-card{padding:0 0 38px!important;overflow:hidden!important}
+.venue-cards .venue-card h3{margin:0 20px 12px!important}
+.venue-cards .venue-card p{margin:0 20px!important}
+@media(max-width:600px){
+  .venue-cards .venue-photo{height:210px!important}
+}
