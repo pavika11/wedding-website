@@ -1538,3 +1538,87 @@ footer>p{color:rgba(255,250,240,.6)}
 @media(prefers-reduced-motion:reduce){
   .opening-film-art{animation:none}
 }
+
+
+/* Deep wine + dark plum wedding palette */
+:root{
+  --ink:#33232b;
+  --paper:#f7f0e9;
+  --cream:#fcf7f1;
+  --gold:#c7a36b;
+  --muted:#806b70;
+  --line:rgba(69,35,49,.18);
+}
+body{background:#f7f0e9;color:#33232b}
+.topbar{background:rgba(43,25,37,.82);border-bottom-color:rgba(226,197,151,.24)}
+.nav a,.sound-toggle{color:#fbf2e9}
+.monogram span,.sound-icon{color:#d9b77e}
+.hero{background:#4b1d30;color:#fbf3eb}
+.hero-image{background-image:linear-gradient(135deg,#542033,#2e1d2d 72%);filter:none}
+.hero-shade{background:linear-gradient(180deg,rgba(38,20,31,.16),rgba(38,20,31,.12) 40%,rgba(35,19,30,.76))}
+.hero h1 i,.hero-rule span,.scroll-cue i{color:#e2c28d;background:#d6b77f}
+.hero .eyebrow,.hero-kicker,.hero-rule b{color:#f1dcb9}
+.hero-family{background:#fbf5ed!important;box-shadow:0 18px 55px rgba(31,15,25,.22)}
+.hero-family strong{color:#4b1d30!important}
+.hero-family span,.hero-family>b{color:#9c5366!important}
+.hero-family small{color:#493942!important}
+.hero-quote{color:#f7e9df}
+.opening-film{background:#30202c}
+.opening-film-caption>span,.opening-film-caption small{color:#d7b783}
+.opening-film-caption>b{color:#fff7ef}
+.opening-film-caption>b em{color:#d7b783}
+.intro,.events,.rsvp{background:#f8f2eb}
+.intro-title h2,.section-heading h2,.family-title,.rsvp h2{color:#382630}
+.intro-title h2 em,.section-heading h2 em,.family-title em,.rsvp h2 em{color:#8d4359}
+.section-mark,.eyebrow{color:#945368}
+.intro-copy p,.event-desc,.rsvp-copy{color:#71616a}
+.ornament,.signature{color:#a56b70}
+.date-stamp{border-color:rgba(75,29,48,.2);color:#826c70}
+.date-stamp strong{color:#8d4359}
+.storybook{background:#eee3df;background-image:radial-gradient(ellipse at 12% 20%,rgba(178,117,124,.12),transparent 32%),radial-gradient(ellipse at 88% 80%,rgba(78,39,58,.1),transparent 34%)}
+.storybook:before,.family:before{border-color:rgba(137,83,91,.24)}
+.storybook-head h2,.storybook-head h2 em{color:#4b2638}
+.storybook-head h2 em{color:#9b5967}
+.storybook-head>p:last-child,.storybook-end{color:#745c64}
+.storybook-art,.memory-card{background:#fbf5ef;border-color:#d2b58a}
+.storybook-caption{color:#855c66}
+.storybook-caption span:nth-child(2),.memory-card figcaption span{color:#a65e6b}
+.memory-card figcaption{color:#49343d}
+.countdown-band{background:#30202c;border-color:#bd9864}
+.countdown-band .eyebrow,.countdown-note{color:#e4c894}
+.countdown span,.countdown>b{color:#d7b783}
+.events{background:#f8f2eb}
+.event-card{border-color:rgba(75,29,48,.18)}
+.event-number,.event-meta span,.event-symbol,.function-card .timeline-date,.function-card .function-attire{color:#985366!important}
+.event-main h3,.function-card h3,.function-card-body h3{color:#4b2638}
+.event-desc,.function-place{color:#71616a}
+.event-meta b,.function-time{color:#392b33}
+.event-side{border-color:rgba(75,29,48,.18)}
+.event-side p,.function-overline{color:#806d70}
+.function-card,.venue-card{background:#fffaf5!important;border-color:rgba(75,29,48,.14)!important;box-shadow:0 12px 34px rgba(53,30,42,.07)!important}
+.function-card .function-rule{color:#bd9864}
+.venue-note{background:#eee3df}
+.venue-note h4,.venue-card h3{color:#4b2638}
+.venue-note p:last-child,.venue-card p{color:#71616a}
+.venue-pin,.venue-card>span,.venue-card a{color:#985366}
+.family{background:#e9deda}
+.family-card{background:#fbf5ef!important;border-color:#d2b58a!important}
+.family-card h3,.parents{color:#4b2638}
+.family-flower,.family-and{color:#985366}
+.family-line{background:#bd9864}
+.closing{background:#4b1d30}
+.closing-bg{background-image:linear-gradient(rgba(50,25,39,.58),rgba(43,22,36,.72)),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=2200&q=85')}
+.closing h2 em{color:#dfbd83}
+.closing .eyebrow{color:#e6c995}
+.outline-button{border-color:#d8b77e;color:#fff5e9}
+.outline-button:hover{background:#d8b77e;color:#392431}
+.rsvp-form{background:#fffaf5!important;border-color:rgba(75,29,48,.18)!important}
+.rsvp-form label,.rsvp-form legend{color:#594650}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{border-color:rgba(75,29,48,.2);background:#fcf8f3}
+.whatsapp-button{background:#4b1d30!important;color:#fff6ed;border-color:#4b1d30}
+footer{background:#30202c}
+.footer-monogram,.footer-names{color:#fff6ed}
+.footer-monogram i,.footer-names span{color:#d7b783}
+footer>p,.back-top{color:#d7c2b8}
+.nav.open{background:#30202c}
+@media(max-width:760px){.topbar{background:rgba(48,32,44,.82)}.nav{background:#30202c}}
