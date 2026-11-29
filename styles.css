@@ -287,3 +287,13 @@ body{background:#f4efe3;color:#293b2e}
 .venue-card>.eyebrow,.venue-card>h3,.venue-card>p,.venue-card>blockquote,.venue-card>a{margin-left:25px;margin-right:25px}
 .venue-card>p:not(.eyebrow){margin-top:8px;margin-bottom:8px}
 @media(max-width:760px){.venue-photo{height:210px}.venue-card:after{height:210px}}
+
+
+/* Keep supplied venue photographs compact and neatly fitted inside each card */
+.venue-cards{align-items:stretch}
+.venue-card{min-width:0;display:flex;flex-direction:column}
+.venue-photo{width:calc(100% - 30px);height:145px;max-height:145px;margin:15px auto 18px;object-fit:cover;object-position:center;border:1px solid #cdb78e;box-shadow:0 5px 14px rgba(61,49,31,.12)}
+.venue-card:after{display:none}
+.venue-card>span{top:26px;right:24px}
+.venue-card>blockquote{flex:1}
+@media(max-width:760px){.venue-photo{height:170px;max-height:170px;width:calc(100% - 26px);margin:13px auto 16px}}
