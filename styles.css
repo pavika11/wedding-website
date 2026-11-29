@@ -3155,3 +3155,27 @@ footer>p,.back-top{color:#e7d5b6!important}
     margin:0!important;
   }
 }
+
+
+/* Ensure opening-film names and quote remain readable over the video */
+#opening .opening-film-caption{
+  z-index:12!important;
+  text-shadow:0 2px 18px rgba(20,8,12,.85)!important;
+}
+#opening .opening-film-caption>b{
+  color:#fff8ed!important;
+  text-shadow:0 3px 22px rgba(20,8,12,.9)!important;
+}
+#opening .opening-film-caption>b em{
+  color:#e8c98f!important;
+}
+#opening .opening-film-caption>p{
+  color:#fff5e8!important;
+  text-shadow:0 2px 16px rgba(20,8,12,.95)!important;
+  opacity:1!important;
+}
+#opening .opening-film-caption>span,
+#opening .opening-film-caption>small{
+  color:#f0d6a7!important;
+  text-shadow:0 2px 12px rgba(20,8,12,.9)!important;
+}
