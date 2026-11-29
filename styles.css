@@ -2594,3 +2594,32 @@ footer>p,.back-top{color:#e7d5b6!important}
  outline:none!important;
  box-shadow:none!important;
 }
+
+
+/* Final cleanup: no decorative pseudo-elements on the opening video frame */
+.opening-film::after,
+.opening-film::before,
+.opening-film-art::before,
+.opening-film-art::after{
+ content:none!important;
+ display:none!important;
+ background:none!important;
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+.opening-film{
+ border:1px solid #b78a43!important;
+ outline:1px solid rgba(183,138,67,.35)!important;
+ outline-offset:-7px!important;
+}
+.opening-film-art{
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
+.opening-film-video{
+ border:0!important;
+ outline:0!important;
+ box-shadow:none!important;
+}
