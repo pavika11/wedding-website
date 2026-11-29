@@ -1,4 +1,20 @@
 const $=(s)=>document.querySelector(s);
+document.body.classList.add('motion-ready');
+const motionSections=document.querySelectorAll('.intro,.events,.family');
+const treeObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+ if(entry.isIntersecting){entry.target.classList.add('paint-awake')}
+}),{threshold:.16});
+motionSections.forEach(section=>treeObserver.observe(section));
+const progressBar=document.querySelector('.scroll-progress span');
+let scrollTick=false;
+function updateScrollMotion(){
+ const max=document.documentElement.scrollHeight-window.innerHeight;
+ const amount=max>0?window.scrollY/max:0;
+ if(progressBar)progressBar.style.transform='scaleX('+amount+')';
+ scrollTick=false;
+}
+window.addEventListener('scroll',()=>{if(!scrollTick){requestAnimationFrame(updateScrollMotion);scrollTick=true}},{passive:true});
+updateScrollMotion();
 const menu=$('.menu-toggle'),nav=$('.nav');
 menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation':'Open navigation')});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false')}));
@@ -8,7 +24,7 @@ tick();setInterval(tick,1000);
 const music=$('#musicFrame'),sound=$('#soundToggle');let playing=false;
 sound.addEventListener('click',()=>{playing=!playing;music.contentWindow.postMessage(JSON.stringify({event:'command',func:playing?'playVideo':'pauseVideo',args:[]}), '*');sound.querySelector('.sound-label').textContent=playing?'Pause our song':'Play our song';sound.setAttribute('aria-label',playing?'Pause wedding song':'Play wedding song')});
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');revealObserver.unobserve(e.target)}}),{threshold:.14});
-document.querySelectorAll('.section-heading,.event-card,.family-card,.rsvp-grid,.intro-grid,.venue-note,.storybook-head,.storybook-art,.memory-card,.storybook-end').forEach(el=>{el.style.opacity='0';el.style.transform='translateY(18px)';el.style.transition='opacity .8s ease, transform .8s ease';revealObserver.observe(el)});
+document.querySelectorAll('.section-heading,.event-card,.family-card,.rsvp-grid,.intro-grid,.venue-note,.storybook-head,.storybook-art,.memory-card,.storybook-end').forEach(el=>revealObserver.observe(el));
 const style=document.createElement('style');style.textContent='.seen{opacity:1!important;transform:translateY(0)!important}';document.head.append(style);
 /* Scroll-triggered chapters and gentle ambient motion */
 const chapterObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
