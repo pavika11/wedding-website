@@ -2630,3 +2630,26 @@ footer>p,.back-top{color:#e7d5b6!important}
   content:none!important;
   display:none!important;
 }
+
+
+/* Single, centered venue card */
+.venue-cards{
+  display:flex!important;
+  justify-content:center!important;
+  grid-template-columns:none!important;
+}
+.venue-cards .venue-card{
+  width:min(100%,520px)!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:42px 28px!important;
+  align-items:center!important;
+  justify-content:center!important;
+  text-align:center!important;
+}
+.venue-cards .venue-card h3{
+  margin:0 0 12px!important;
+}
+.venue-cards .venue-card p{
+  margin:0!important;
+}
