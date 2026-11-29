@@ -2993,3 +2993,51 @@ footer>p,.back-top{color:#e7d5b6!important}
 @media(prefers-reduced-motion:reduce){
   #opening .curtain-panel{transition-duration:.01ms!important}
 }
+
+
+/* Elegant reveal curtains: restrained wine silk with soft folds and antique-gold edging */
+#opening .wedding-curtains{
+  z-index:9!important;
+  overflow:hidden!important;
+  background:transparent!important;
+}
+#opening .curtain-panel{
+  top:0!important;
+  bottom:0!important;
+  width:50%!important;
+  background-color:#4b1725!important;
+  background-image:
+    linear-gradient(90deg,rgba(20,5,10,.34) 0%,rgba(255,230,204,.09) 12%,rgba(20,5,10,.16) 24%,rgba(255,230,204,.07) 39%,rgba(20,5,10,.22) 54%,rgba(255,230,204,.08) 69%,rgba(20,5,10,.18) 84%,rgba(20,5,10,.34) 100%),
+    linear-gradient(180deg,#602234 0%,#4b1725 55%,#35101b 100%)!important;
+  box-shadow:inset 0 0 32px rgba(15,5,8,.28)!important;
+  transition:transform 1.7s cubic-bezier(.76,0,.2,1)!important;
+}
+#opening .curtain-left{
+  left:0!important;right:auto!important;
+  border-right:1px solid rgba(222,190,135,.65)!important;
+}
+#opening .curtain-right{
+  right:0!important;left:auto!important;
+  border-left:1px solid rgba(222,190,135,.65)!important;
+}
+#opening .curtain-panel:after{
+  content:""!important;
+  position:absolute!important;
+  top:0!important;bottom:0!important;width:18px!important;
+  background:linear-gradient(90deg,rgba(0,0,0,.2),rgba(255,239,211,.09),transparent)!important;
+}
+#opening .curtain-left:after{right:0!important}
+#opening .curtain-right:after{left:0!important;transform:scaleX(-1)!important}
+#opening .curtain-tie{display:none!important}
+#opening .curtain-reveal-button{
+  top:50%!important;
+  border:1px solid rgba(225,196,143,.85)!important;
+  outline:1px solid rgba(225,196,143,.28)!important;
+  outline-offset:4px!important;
+  border-radius:2px!important;
+  background:rgba(59,17,29,.92)!important;
+  box-shadow:0 12px 34px rgba(20,8,10,.24)!important;
+  letter-spacing:.2em!important;
+}
+#opening .curtain-reveal-button span{font-size:13px!important}
+#opening .curtain-reveal-button:focus-visible{outline:2px solid #e7ca8e!important;outline-offset:7px!important}
