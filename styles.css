@@ -320,3 +320,30 @@ body{background:#f4efe3;color:#293b2e}
 @keyframes opening-cue{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
 @media(max-width:760px){.opening-film{min-height:100svh;padding:22px 18px 70px;justify-content:center}.opening-film-art{width:100%;padding:7px}.opening-film-art img{height:auto;max-height:55svh;min-height:0;object-fit:contain}.opening-film-caption{padding-top:15px;gap:8px}.opening-film-caption>b{font-size:40px}.opening-film-caption p{font-size:15px}.opening-film-index{left:25px;bottom:24px}.opening-film-cue{right:25px;bottom:18px}}
 @media(prefers-reduced-motion:reduce){.opening-film-art,.opening-film-cue{animation:none}}
+
+
+/* Refined second-page family invitation layout */
+.hero-content{max-width:900px;width:min(100% - 36px,900px);margin-inline:auto;text-align:center}
+.hero-family{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,42px);max-width:760px;margin:28px auto 30px;padding:26px clamp(14px,3vw,34px);background:rgba(248,242,226,.76);border:1px solid rgba(177,145,96,.58);outline:1px solid rgba(177,145,96,.25);outline-offset:-6px}
+.hero-family>div{display:flex;flex-direction:column;align-items:center;gap:9px;min-width:0}
+.hero-family strong{font:500 clamp(28px,4vw,44px)/1 var(--serif);color:#344b37}
+.hero-family span{font:8px "DM Sans",sans-serif;letter-spacing:.2em;color:#98764e}
+.hero-family small{font:clamp(12px,1.4vw,15px)/1.5 var(--serif);color:#786b55}
+.hero-family>b{font:italic 25px var(--serif);color:#a56e58}
+.hero-rule{display:flex;align-items:center;justify-content:center;gap:16px;margin:26px auto;max-width:390px}
+.hero-quote{max-width:650px;margin:0 auto;color:#75684f;font:italic clamp(17px,2vw,21px)/1.55 var(--serif);text-align:center}
+@media(max-width:600px){.hero-family{gap:10px;padding:22px 10px;margin:20px auto}.hero-family strong{font-size:27px}.hero-family small{font-size:12px}.hero-family span{font-size:7px;letter-spacing:.13em}}
+
+/* Align venue card content to one consistent inner grid */
+.venue-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);align-items:stretch}
+.venue-card{box-sizing:border-box;min-width:0;width:100%;height:100%;display:flex;flex-direction:column;align-items:stretch;text-align:left;padding:16px 20px 24px;position:relative}
+.venue-photo{box-sizing:border-box;display:block;width:100%;height:clamp(120px,15vw,175px);max-height:none;flex:0 0 auto;margin:0 0 20px;object-fit:cover;object-position:center}
+.venue-card>span{position:absolute;top:20px;right:25px;z-index:2}
+.venue-card>.eyebrow,.venue-card>h3,.venue-card>p,.venue-card>blockquote,.venue-card>a{box-sizing:border-box;width:100%;margin-left:0;margin-right:0;text-align:left}
+.venue-card>.eyebrow{margin-top:0;margin-bottom:8px}
+.venue-card>h3{margin-top:0;margin-bottom:12px;line-height:1.1}
+.venue-card>p:not(.eyebrow){margin-top:0;margin-bottom:8px;line-height:1.45}
+.venue-card>blockquote{margin-top:10px;margin-bottom:18px;flex:1;line-height:1.5}
+.venue-card>a{display:inline-block;margin-top:auto;padding-top:13px;border-top:1px solid rgba(177,145,96,.45);align-self:stretch}
+@media(max-width:900px){.venue-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.venue-card:last-child{grid-column:1/-1;max-width:calc(50% - 10px);justify-self:center}}
+@media(max-width:600px){.venue-cards{grid-template-columns:1fr}.venue-card:last-child{grid-column:auto;max-width:none}.venue-photo{height:190px}}
