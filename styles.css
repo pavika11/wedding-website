@@ -1622,3 +1622,76 @@ footer{background:#30202c}
 footer>p,.back-top{color:#d7c2b8}
 .nav.open{background:#30202c}
 @media(max-width:760px){.topbar{background:rgba(48,32,44,.82)}.nav{background:#30202c}}
+
+
+/* Full-viewport opening film: edge-to-edge, no letterbox or frame */
+.opening-film{
+  position:relative;
+  width:100%;
+  height:100svh;
+  min-height:100svh;
+  padding:0 !important;
+  display:flex;
+  align-items:stretch;
+  justify-content:stretch;
+  overflow:hidden;
+  background:#30202c;
+}
+.opening-film-art{
+  position:absolute !important;
+  inset:0 !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  margin:0 !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  box-shadow:none !important;
+  background:transparent !important;
+}
+.opening-film-video{
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  max-height:none !important;
+  min-height:100% !important;
+  aspect-ratio:auto !important;
+  object-fit:cover !important;
+  object-position:center center;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#30202c;
+}
+.opening-film-caption{
+  position:absolute;
+  z-index:3;
+  left:0;right:0;bottom:clamp(55px,9vh,100px);
+  padding:24px 20px 0;
+  text-align:center;
+  text-shadow:0 2px 20px rgba(20,10,18,.55);
+}
+.opening-film-index,.opening-film-cue{z-index:4}
+.video-sound-prompt{
+  position:absolute;
+  z-index:5;
+  top:clamp(82px,12vh,120px);
+  left:50%;
+  transform:translateX(-50%);
+  padding:12px 18px;
+  border:1px solid rgba(225,196,151,.65);
+  border-radius:999px;
+  background:rgba(48,32,44,.88);
+  color:#fff7ef;
+  font:600 10px var(--sans);
+  letter-spacing:.14em;
+  white-space:nowrap;
+  cursor:pointer;
+  backdrop-filter:blur(10px);
+}
+.video-sound-prompt[hidden]{display:none}
+@media(max-width:760px){
+  .opening-film{height:100svh;min-height:100svh;padding:0 !important}
+  .opening-film-video{height:100% !important;max-height:none !important;object-fit:cover !important}
+  .opening-film-caption{bottom:clamp(64px,10vh,90px);padding:16px 18px 0}
+}
