@@ -1795,3 +1795,9 @@ footer>p,.back-top{color:#d8b9a5}
   .topbar{background:rgba(43,27,23,.9)}
   .nav{background:#2b1b17}
 }
+
+
+/* Site-wide typography: remove italic styling from every element */
+*, *::before, *::after {
+  font-style: normal !important;
+}
