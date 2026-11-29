@@ -21,8 +21,20 @@ nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classLi
 const weddingDate=new Date('2027-02-20T20:00:00+05:30').getTime();
 function tick(){let d=Math.max(0,weddingDate-Date.now());const values={days:Math.floor(d/86400000),hours:Math.floor(d%86400000/3600000),minutes:Math.floor(d%3600000/60000),seconds:Math.floor(d%60000/1000)};Object.entries(values).forEach(([k,v])=>{const el=document.getElementById(k);if(el)el.textContent=k==='days'?String(v).padStart(3,'0'):String(v).padStart(2,'0')})}
 tick();setInterval(tick,1000);
-const music=$('#musicFrame'),sound=$('#soundToggle');let playing=false;
-sound.addEventListener('click',()=>{playing=!playing;music.contentWindow.postMessage(JSON.stringify({event:'command',func:playing?'playVideo':'pauseVideo',args:[]}), '*');sound.querySelector('.sound-label').textContent=playing?'Pause our song':'Play our song';sound.setAttribute('aria-label',playing?'Pause wedding song':'Play wedding song')});
+const music=$('#musicFrame');
+// Ask the background track to autoplay immediately, then retry on the first
+// natural visitor interaction if the browser blocks audible autoplay.
+const startWeddingMusic=()=>{
+  if(!music||!music.contentWindow)return;
+  music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
+};
+if(music){
+  music.addEventListener('load',startWeddingMusic);
+  startWeddingMusic();
+  ['pointerdown','keydown','touchstart'].forEach(eventName=>{
+    document.addEventListener(eventName,startWeddingMusic,{once:true,passive:true});
+  });
+}
 const revealObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');revealObserver.unobserve(e.target)}}),{threshold:.14});
 document.querySelectorAll('.section-heading,.event-card,.family-card,.rsvp-grid,.intro-grid,.venue-note,.storybook-head,.storybook-art,.memory-card,.storybook-end').forEach(el=>revealObserver.observe(el));
 const style=document.createElement('style');style.textContent='.seen{opacity:1!important;transform:translateY(0)!important}';document.head.append(style);
@@ -68,36 +80,27 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Play the opening one-second excerpt with audio when the browser permits it.
+// Autoplay the opening clip with sound. Keep the requested one-second excerpt.
 const openingVideo=document.querySelector('.opening-film-video');
-const videoSoundPrompt=document.getElementById('videoSoundPrompt');
 if(openingVideo){
   openingVideo.muted=false;
   openingVideo.volume=1;
-  const attemptSoundPlayback=()=>{
+  const playOpeningFilm=()=>{
     openingVideo.muted=false;
     openingVideo.volume=1;
-    const playback=openingVideo.play();
-    if(playback&&typeof playback.then==='function'){
-      playback.then(()=>{
-        if(videoSoundPrompt)videoSoundPrompt.hidden=true;
-      }).catch(()=>{
-        // Browsers may block audible autoplay until the visitor taps.
-        if(videoSoundPrompt)videoSoundPrompt.hidden=false;
-      });
-    }
+    if(openingVideo.currentTime>=1)openingVideo.currentTime=0;
+    const result=openingVideo.play();
+    if(result&&typeof result.catch==='function')result.catch(()=>{});
   };
   openingVideo.addEventListener('loadedmetadata',()=>{
     openingVideo.currentTime=0;
-    attemptSoundPlayback();
+    playOpeningFilm();
   },{once:true});
-  if(videoSoundPrompt){
-    videoSoundPrompt.addEventListener('click',()=>{
-      if(openingVideo.currentTime>=1)openingVideo.currentTime=0;
-      attemptSoundPlayback();
-      videoSoundPrompt.hidden=true;
-    });
-  }
+  // If audible autoplay is blocked, retry silently in the UI on the first
+  // real interaction; no play/pause control is displayed.
+  ['pointerdown','keydown','touchstart'].forEach(eventName=>{
+    document.addEventListener(eventName,playOpeningFilm,{once:true,passive:true});
+  });
   openingVideo.addEventListener('timeupdate',()=>{
     if(openingVideo.currentTime>=1){
       openingVideo.pause();
