@@ -3076,3 +3076,20 @@ footer>p,.back-top{color:#e7d5b6!important}
 }
 #opening .curtain-tie{display:none!important}
 #opening .curtain-panel:before{content:none!important;display:none!important}
+
+
+/* Slightly closer framing for the Sangeet and Haldi illustrations only */
+.events .function-card.sangeet-card .function-card-art,
+.events .function-card.haldi-card .function-card-art{
+  overflow:hidden!important;
+}
+.events .function-card.sangeet-card .function-card-art img,
+.events .function-card.haldi-card .function-card-art img{
+  transform:scale(1.09)!important;
+  transform-origin:center center!important;
+  transition:transform .65s ease!important;
+}
+.events .function-card.sangeet-card:hover .function-card-art img,
+.events .function-card.haldi-card:hover .function-card-art img{
+  transform:scale(1.12)!important;
+}
