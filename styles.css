@@ -992,3 +992,162 @@ footer{background:#1d392d;border-top:6px double #bd914d}
   .opening-film{background-color:#f1e5ce}
   .function-card-art.miniature-art{height:178px}
 }
+
+
+/* Royal Indian wedding: carved borders, torans and miniature-folio ornament */
+:root{
+  --folio-green:#173d2e;
+  --folio-green-deep:#102d23;
+  --folio-red:#873b3d;
+  --folio-red-deep:#642b32;
+  --folio-gold:#c69a50;
+  --folio-ivory:#f8efd9;
+  --folio-ink:#38291f;
+}
+body{background:var(--folio-ivory);color:var(--folio-ink)}
+/* Intricate double-line borders and tiny corner rosettes */
+.intro,.events,.rsvp,.storybook,.family{isolation:isolate}
+.intro:before,.events:before,.rsvp:before,.storybook:before,.family:before{
+  inset:12px;
+  border:1px solid rgba(153,105,48,.65);
+  outline:1px solid rgba(153,105,48,.24);
+  outline-offset:5px;
+  border-radius:2px;
+  z-index:0;
+}
+.intro:after,.events:after,.rsvp:after,.storybook:after,.family:after{
+  content:"✥";
+  position:absolute;right:4.1%;top:24px;
+  color:#a64b43;font-size:31px;opacity:.78;
+  text-shadow:0 1px 0 #f8e9c8;
+  z-index:1;pointer-events:none;
+}
+.intro-grid,.date-stamp,.storybook-head,.storybook-art,.memory-row,
+.section-heading,.event-list,.venue-note,.family-grid,.rsvp-grid{position:relative;z-index:1}
+/* Deep green invitation header with a gold ornamental rule */
+.topbar{
+  background:linear-gradient(180deg,rgba(16,45,35,.96),rgba(23,61,46,.88));
+  border-bottom:3px double rgba(218,181,111,.85);
+  box-shadow:0 5px 24px rgba(17,38,28,.18);
+}
+.topbar:after{
+  content:"❧  ✥  ❧";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);
+  padding:0 16px;background:#173d2e;color:#e4c17c;font:16px var(--serif);letter-spacing:.2em;
+}
+.monogram{color:#fff2d8;text-shadow:0 1px 8px rgba(0,0,0,.2)}
+.nav a{color:#fff0d5}
+.sound-toggle{color:#fff0d5}
+/* Marigold-and-mango-leaf toran motif above the opening artwork */
+.opening-film{background:#eee0c2}
+.opening-film:before{
+  content:"";position:absolute;z-index:3;top:0;left:0;right:0;height:28px;
+  background:
+    radial-gradient(ellipse at 12px 0,#d69a38 0 5px,transparent 5.8px) 0 0/24px 24px repeat-x,
+    radial-gradient(ellipse at 12px 0,#a84b3e 0 3px,transparent 3.8px) 12px 7px/24px 24px repeat-x,
+    linear-gradient(90deg,transparent,#b58a4d 8%,#e0bd75 50%,#b58a4d 92%,transparent) 0 0/100% 2px no-repeat;
+  filter:drop-shadow(0 2px 2px rgba(65,40,20,.18));pointer-events:none;
+}
+.opening-film-art{border:2px solid #b98b4d;outline:1px solid rgba(255,246,219,.9);outline-offset:-7px;box-shadow:0 18px 55px rgba(55,37,20,.22)}
+.opening-film-caption{color:#493222}
+.opening-film-caption b em{color:#a54d43}
+/* Palace courtyard hero: rich green, brocade gold, vermilion */
+.hero{background:var(--folio-green-deep)}
+.hero-image{background-image:radial-gradient(ellipse at 50% 30%,rgba(221,173,91,.3),transparent 36%),linear-gradient(135deg,#173d2e,#365b3e 56%,#713b3c)}
+.hero-shade{background:linear-gradient(180deg,rgba(13,37,28,.4),rgba(13,37,28,.12) 45%,rgba(12,31,24,.78))}
+.hero-family{color:#fff0d6}
+.hero-family>div{border-top:1px solid rgba(224,190,126,.65);border-bottom:1px solid rgba(224,190,126,.65);padding:14px 18px}
+.hero-family strong{color:#f0d49b}
+.hero-family small,.hero-family span{color:#e5d4b5}
+.hero-quote{color:#f7e9cd}
+/* Ornate folio headings and section title cartouches */
+.section-mark{display:flex;align-items:center;gap:13px;color:#945c3a;border:0;padding-bottom:15px}
+.section-mark:before,.section-mark:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#bd965b)}
+.section-mark:after{background:linear-gradient(90deg,#bd965b,transparent)}
+.eyebrow{color:#9b5940}
+.timeline-head,.venues-heading{position:relative;text-align:center;padding:70px 0 34px}
+.timeline-head:before,.venues-heading:before{
+  content:"❧     ✥     ❧";display:block;color:#b17b45;font:22px var(--serif);letter-spacing:.18em;margin-bottom:13px
+}
+.timeline-head h2,.venues-heading h2{font:500 clamp(52px,7vw,84px)/.92 var(--serif);letter-spacing:-.04em}
+.timeline-head h2 em,.venues-heading h2 em{color:var(--folio-red);font-style:italic}
+.timeline-head>p:last-child{font:italic 18px var(--serif);color:#81674a}
+/* Brocade event cards with arched miniature windows */
+.function-card{
+  position:relative;overflow:hidden;
+  background:linear-gradient(145deg,#fff8e8,#f1e2c5);
+  border:1px solid #b88a4b;
+  outline:1px solid rgba(184,138,75,.38);outline-offset:4px;
+  box-shadow:0 17px 40px rgba(60,39,22,.14);
+}
+.function-card:before{
+  content:"";position:absolute;inset:8px;border:1px solid rgba(164,103,57,.35);
+  pointer-events:none;z-index:2;
+}
+.function-card:after{
+  content:"✥";position:absolute;right:18px;top:12px;color:#a84b43;font-size:20px;opacity:.7;z-index:3
+}
+.function-card-art{
+  position:relative;overflow:hidden;
+  border-bottom:3px double #b88a4b;
+  background-image:radial-gradient(circle at 50% 35%,#fff0cf,#d9c095 72%,#b68b5c);
+}
+.function-card-art:before{
+  content:"";position:absolute;inset:9px;border:1px solid rgba(255,239,202,.75);
+  outline:1px solid rgba(129,69,48,.28);outline-offset:4px;pointer-events:none;z-index:1
+}
+.function-card-body{padding:28px 30px 32px}
+.function-card-body h3{font:600 clamp(36px,4vw,48px)/.98 var(--serif);color:#234533}
+.function-overline{color:#9a5141;letter-spacing:.18em}
+.function-rule{color:#bd8e4d;letter-spacing:.25em}
+.function-time{font:500 23px var(--serif);color:#8a493d}
+.function-time em{font-size:18px;color:#7d684b}
+.function-place{font:500 18px/1.45 var(--serif);color:#4c3a2a}
+.function-attire{display:inline-flex;gap:9px;align-items:center;border:1px solid #c6a66c;background:#f7ecd4;padding:9px 13px;color:#8c473b;font-size:8px;letter-spacing:.16em}
+.function-attire b{color:#214b37;font-weight:600}
+.function-number{color:#a77b43}
+/* Marigold-inspired details, no emoji-style decoration */
+.painted-divider,.bottom-divider{color:#ad7045;text-shadow:0 1px #fff2d4}
+.venue-cards{gap:26px}
+.venue-card{
+  background:#fbf2df;border:1px solid #b98b4e;outline:1px solid rgba(185,139,78,.32);outline-offset:4px;
+  box-shadow:0 15px 38px rgba(57,39,22,.13);
+}
+.venue-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(164,103,57,.32);pointer-events:none}
+.venue-card h3{font:600 30px/1.05 var(--serif);color:#214632}
+.venue-card>p.eyebrow{color:#9a4b40}
+.venue-card blockquote{border-left:2px solid #bd9254;padding-left:14px;color:#745a42}
+.venue-card a{color:#8c453b;border-bottom:1px solid #bd9254;padding-bottom:5px}
+/* Family panel becomes a traditional invitation plaque */
+.family{background:linear-gradient(135deg,#dce2c8,#e9dfc5)}
+.family-card{border:3px double #b88a4b;outline:1px solid rgba(255,248,223,.8);outline-offset:-8px;background:linear-gradient(145deg,#fff7e5,#f0e3c7)}
+.family-card h3{color:#244a36}
+.family-flower,.family-and{color:#a34d42}
+.family-line{background:#b98b4e}
+.parents{color:#634b35}
+/* Royal green-and-gold countdown and RSVP */
+.countdown-band{background:linear-gradient(135deg,#102f24,#1c4935 58%,#173829);border-top:5px double #c49a56;border-bottom:5px double #c49a56}
+.countdown-band:before,.countdown-band:after{content:"✥   ❧   ✥";display:block;color:#d9b66f;letter-spacing:.4em;font-size:18px}
+.countdown-band:after{margin-top:22px}
+.rsvp{background:#f7eedc}
+.rsvp h2 em{color:#91443e}
+.rsvp-form{background:#fff7e7;border:1px solid #c29a5b;outline:1px solid rgba(194,154,91,.35);outline-offset:5px;padding:30px}
+.rsvp-form label,.rsvp-form legend{color:#755638}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{border-color:#c6a66c;background:#fffaf0;color:#3d3025}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{outline:2px solid rgba(164,83,63,.28);border-color:#9b5141}
+.whatsapp-button{background:#1d4935;border:1px solid #bd9254;color:#fff0d4}
+.whatsapp-button:hover{background:#f6ecd8;color:#1d4935}
+.closing{background:#173d2e;border-top:5px double #bd9254;border-bottom:5px double #bd9254}
+.closing-bg{background-image:radial-gradient(ellipse at 50% 20%,rgba(214,169,94,.28),transparent 45%),linear-gradient(140deg,#173d2e,#355b40 55%,#753e42)}
+.closing h2 em{color:#e5c17c}
+.outline-button{border:1px solid #dfbd7b;background:rgba(19,54,39,.3)}
+footer{background:#102f24;border-top:6px double #bd9254}
+.footer-monogram,.footer-names{color:#fff0d4}
+.footer-names span{color:#e0b96e}
+@media(max-width:760px){
+  .opening-film:before{height:22px}
+  .function-card-body{padding:22px 20px 26px}
+  .function-card:before{inset:6px}
+  .rsvp-form{padding:22px 18px}
+  .timeline-head,.venues-heading{padding:48px 0 25px}
+  .topbar:after{font-size:13px;bottom:-11px}
+}
