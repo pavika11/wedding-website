@@ -2928,3 +2928,68 @@ footer>p,.back-top{color:#e7d5b6!important}
 .events .function-card.haldi-card .function-card-art{
   background:linear-gradient(145deg,#f8f0df,#eee2c9)!important;
 }
+
+
+/* Opening reveal: closed silk curtains cover the first-page film until clicked */
+#opening.opening-film{
+  position:relative!important;
+  overflow:hidden!important;
+  isolation:isolate!important;
+}
+#opening .opening-film-art{
+  position:relative!important;
+  z-index:1!important;
+}
+#opening .opening-film-video{
+  opacity:1!important;
+}
+#opening .wedding-curtains{
+  position:absolute!important;
+  inset:0!important;
+  z-index:8!important;
+  pointer-events:none!important;
+}
+#opening .curtain-panel{
+  width:50%!important;
+  top:0!important;
+  bottom:0!important;
+  transition:transform 1.35s cubic-bezier(.76,0,.24,1)!important;
+  will-change:transform;
+}
+#opening .curtain-left{left:0!important;right:auto!important;transform:translateX(0)!important}
+#opening .curtain-right{right:0!important;left:auto!important;transform:translateX(0)!important}
+#opening .curtain-tie{z-index:2!important;transition:opacity .35s ease!important}
+#opening .curtain-tie-left{left:calc(50% - 14px)!important}
+#opening .curtain-tie-right{right:calc(50% - 14px)!important}
+#opening .wedding-curtains.curtains-open .curtain-left{transform:translateX(-101%)!important}
+#opening .wedding-curtains.curtains-open .curtain-right{transform:translateX(101%)!important}
+#opening .wedding-curtains.curtains-open .curtain-tie{opacity:0!important}
+.curtain-reveal-button{
+  position:absolute!important;
+  z-index:10!important;
+  left:50%!important;
+  top:50%!important;
+  transform:translate(-50%,-50%)!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  gap:8px!important;
+  padding:15px 24px!important;
+  border:1px solid #e7ca8e!important;
+  background:rgba(65,22,31,.82)!important;
+  color:#fff4df!important;
+  font:600 10px/1.2 var(--sans)!important;
+  letter-spacing:.22em!important;
+  cursor:pointer!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.2)!important;
+  transition:opacity .3s ease,transform .3s ease!important;
+}
+.curtain-reveal-button span{color:#e7ca8e!important;font-size:16px!important}
+.curtain-reveal-button.is-hidden{opacity:0!important;pointer-events:none!important;transform:translate(-50%,-45%)!important}
+@media(max-width:760px){
+  #opening .curtain-panel{width:50%!important}
+  .curtain-reveal-button{padding:13px 18px!important;font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #opening .curtain-panel{transition-duration:.01ms!important}
+}
