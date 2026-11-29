@@ -2241,3 +2241,109 @@ footer>p,.back-top{color:#e6d9bd!important}
  .rsvp-form{padding:20px}
 }
 @media(prefers-reduced-motion:reduce){.curtain-panel{transition:none}}
+
+
+/* Refined second-page invitation: a calm garden palette and a proper royal frame */
+#home.hero{
+  min-height:900px!important;
+  height:100svh!important;
+  max-height:1080px!important;
+  background:linear-gradient(145deg,#e7ead8 0%,#f8f1df 48%,#e9dfc7 100%)!important;
+  color:#4c3929!important;
+}
+#home .hero-image{
+  background:
+    radial-gradient(ellipse at 50% 44%,rgba(255,253,244,.98) 0%,rgba(255,250,235,.86) 43%,rgba(228,232,210,.42) 100%),
+    linear-gradient(135deg,#e7ead8,#f7efdd 52%,#e5d8bf)!important;
+}
+#home .hero-shade{background:linear-gradient(180deg,rgba(248,242,224,.06),rgba(248,242,224,.18))!important}
+#home:before{
+  inset:24px!important;border:1px solid #bd9149!important;
+  outline:1px solid rgba(189,145,73,.5)!important;outline-offset:5px!important;
+  border-radius:46% 46% 8px 8px / 13% 13% 8px 8px!important;
+  box-shadow:inset 0 0 0 7px rgba(255,251,239,.62),inset 0 0 0 8px rgba(189,145,73,.22)!important;
+}
+#home:after{
+  content:"❀　✦　❀"!important;top:47px!important;
+  color:#b66f70!important;letter-spacing:8px!important;
+  text-shadow:0 1px 0 #fff8e8!important;
+}
+#home .hero-content{
+  width:min(900px,calc(100% - 64px))!important;
+  padding:150px 32px 115px!important;
+  margin:0 auto!important;
+}
+#home .hero-family{
+  max-width:760px!important;
+  display:grid!important;grid-template-columns:1fr 72px 1fr!important;
+  align-items:center!important;gap:22px!important;
+  padding:45px clamp(20px,5vw,66px)!important;
+  margin:0 auto 30px!important;
+  background:rgba(255,252,241,.94)!important;
+  border:1px solid #c29a5c!important;
+  outline:1px solid rgba(194,154,92,.45)!important;outline-offset:6px!important;
+  box-shadow:0 18px 50px rgba(75,58,34,.1)!important;
+  text-align:center!important;
+}
+#home .hero-family>div{justify-items:center!important;gap:9px!important}
+#home .hero-family strong{
+  font:500 clamp(39px,5.2vw,65px)/1 var(--serif)!important;
+  letter-spacing:-.035em!important;color:#593d2b!important;
+}
+#home .hero-family span{
+  color:#a77a39!important;font-size:8px!important;letter-spacing:.24em!important;
+}
+#home .hero-family small{
+  max-width:270px!important;font:14px/1.5 var(--serif)!important;color:#786957!important;
+}
+#home .hero-family>b{
+  display:grid;place-items:center;width:54px;height:54px;margin:auto;
+  border:1px solid #c39a5c;border-radius:50%;
+  color:#b76f70!important;background:#fbf4e5;
+  font:italic 30px var(--serif)!important;
+}
+#home .hero-quote{
+  max-width:610px!important;margin:30px auto 0!important;
+  font:italic clamp(19px,2vw,23px)/1.65 var(--serif)!important;
+  color:#725b46!important;text-align:center!important;
+}
+#home .scroll-cue{top:auto!important;bottom:58px!important;color:#8b6a37!important}
+#home .scroll-cue i{height:28px!important;background:#bd9149!important}
+#home .hero-index{color:#8e713f!important;z-index:7!important}
+#home .scroll-progress{z-index:8!important}
+#home .painted-forest{display:none!important}
+@media(max-width:760px){
+ #home.hero{min-height:790px!important;height:100svh!important}
+ #home:before{inset:12px!important}
+ #home:after{top:34px!important;font-size:22px!important}
+ #home .hero-content{width:calc(100% - 30px)!important;padding:125px 12px 100px!important}
+ #home .hero-family{grid-template-columns:1fr!important;gap:14px!important;padding:27px 18px!important;margin-bottom:18px!important}
+ #home .hero-family strong{font-size:43px!important}
+ #home .hero-family>b{width:38px;height:38px;font-size:23px!important}
+ #home .hero-family small{font-size:12px!important}
+ #home .hero-quote{font-size:17px!important;line-height:1.5!important;margin-top:18px!important}
+ #home .scroll-cue{bottom:35px!important}
+}
+
+/* Full-width velvet panels meet at the centre, then part all the way to the edges */
+.wedding-curtains{z-index:6!important}
+.curtain-panel{
+  width:50%!important;
+  top:0!important;bottom:0!important;
+  background:
+    radial-gradient(ellipse at 50% 16%,rgba(239,204,139,.2),transparent 52%),
+    repeating-linear-gradient(90deg,rgba(255,226,169,.09) 0 2px,transparent 2px 15px),
+    linear-gradient(100deg,#4a1825 0%,#762b3a 35%,#8b3b43 72%,#581d2c 100%)!important;
+  box-shadow:inset 0 0 42px rgba(24,9,13,.42),inset 0 0 0 2px #c99d58,inset 0 0 0 8px rgba(211,171,98,.16)!important;
+  will-change:transform;
+}
+.curtain-left{left:0!important;right:auto!important;border-right:3px double #e7ca8e!important}
+.curtain-right{right:0!important;left:auto!important;border-left:3px double #e7ca8e!important}
+.curtain-tie{z-index:7!important;top:50%!important}
+.curtain-tie-left{left:calc(50% - 28px)!important;right:auto!important}
+.curtain-tie-right{right:calc(50% - 28px)!important;left:auto!important}
+@media(max-width:760px){
+ .curtain-panel{width:50%!important}
+ .curtain-tie-left{left:calc(50% - 24px)!important}
+ .curtain-tie-right{right:calc(50% - 24px)!important}
+}
