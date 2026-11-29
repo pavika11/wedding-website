@@ -66,25 +66,41 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Keep the opening video muted; start the separate wedding song as soon as YouTube is ready.
+// Keep the opening video muted and synchronize it with the separate wedding song.
 const music=document.getElementById('musicFrame');
+const openingVideo=document.querySelector('.opening-film-video');
 let weddingMusicPlayer=null;
+let firstGestureHandled=false;
+
+const playOpeningVideo=()=>{
+  if(!openingVideo)return;
+  openingVideo.muted=true;
+  openingVideo.volume=0;
+  const result=openingVideo.play();
+  if(result&&typeof result.catch==='function')result.catch(()=>{});
+};
+
 const startWeddingMusic=()=>{
   if(weddingMusicPlayer&&typeof weddingMusicPlayer.playVideo==='function'){
+    weddingMusicPlayer.seekTo(5,true);
     weddingMusicPlayer.playVideo();
   }else if(music&&music.contentWindow){
+    music.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[5,true]}), '*');
     music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
   }
 };
+
+// Try audible autoplay immediately when the YouTube player is ready.
 if(music){
-  // The YouTube Player API's onReady callback is more reliable than sending
-  // playVideo before the embedded player has finished initializing.
   window.onYouTubeIframeAPIReady=()=>{
     weddingMusicPlayer=new YT.Player('musicFrame',{
       events:{
-        onReady:()=>startWeddingMusic(),
-        onStateChange:event=>{
-          if(event.data===YT.PlayerState.UNSTARTED)startWeddingMusic();
+        onReady:()=>{
+          if(openingVideo&&openingVideo.readyState>=1){
+            openingVideo.currentTime=5;
+            playOpeningVideo();
+          }
+          startWeddingMusic();
         }
       }
     });
@@ -93,33 +109,31 @@ if(music){
   youtubeApi.src='https://www.youtube.com/iframe_api';
   youtubeApi.async=true;
   document.head.appendChild(youtubeApi);
-
-  // Retry on the visitor's first interaction in case the browser blocks audible autoplay.
-  ['pointerdown','keydown','touchstart'].forEach(eventName=>{
-    document.addEventListener(eventName,startWeddingMusic,{once:true,passive:true});
-  });
 }
 
-// Play the opening video from 00:05 through to the end, with its own audio muted.
-const openingVideo=document.querySelector('.opening-film-video');
+// If the browser blocks sound autoplay, use the visitor's first interaction
+// to restart both from the same five-second point together.
+const syncWeddingPlayback=()=>{
+  if(firstGestureHandled)return;
+  firstGestureHandled=true;
+  if(openingVideo){
+    try{openingVideo.currentTime=5;}catch(error){}
+    playOpeningVideo();
+  }
+  startWeddingMusic();
+};
+['pointerdown','keydown','touchstart'].forEach(eventName=>{
+  document.addEventListener(eventName,syncWeddingPlayback,{once:true,passive:true});
+});
+
+// The opening film is always silent; the separate wedding song supplies the audio.
 if(openingVideo){
   openingVideo.muted=true;
   openingVideo.volume=0;
-  const playOpeningFilm=()=>{
-    openingVideo.muted=true;
-    openingVideo.volume=0;
-    const result=openingVideo.play();
-    if(result&&typeof result.catch==='function')result.catch(()=>{});
-  };
   openingVideo.addEventListener('loadedmetadata',()=>{
     openingVideo.currentTime=5;
-    playOpeningFilm();
+    playOpeningVideo();
   },{once:true});
-  ['pointerdown','keydown','touchstart'].forEach(eventName=>{
-    document.addEventListener(eventName,()=>{
-      if(openingVideo.paused)playOpeningFilm();
-    },{once:true,passive:true});
-  });
 }
 
 
