@@ -3216,3 +3216,10 @@ main > section:not(#opening) .scroll-title.title-visible{
     transform:none!important;
   }
 }
+
+/* Final typography override: keep all invitation copy upright, never italic */
+body *:not(#force-normal-italics),
+body *:not(#force-normal-italics)::before,
+body *:not(#force-normal-italics)::after {
+  font-style: normal !important;
+}
