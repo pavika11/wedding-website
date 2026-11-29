@@ -66,30 +66,38 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Start the opening film at 00:05 and let it play through to the end.
+// Keep the video visual-only; the wedding song plays separately as background audio.
+const music=document.getElementById('musicFrame');
+const startWeddingMusic=()=>{
+  if(!music||!music.contentWindow)return;
+  music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
+};
+if(music){
+  music.addEventListener('load',startWeddingMusic);
+  startWeddingMusic();
+  ['pointerdown','keydown','touchstart'].forEach(eventName=>{
+    document.addEventListener(eventName,startWeddingMusic,{once:true,passive:true});
+  });
+}
+
+// Play the opening video from 00:05 through to the end, with its own audio muted.
 const openingVideo=document.querySelector('.opening-film-video');
 if(openingVideo){
-  openingVideo.muted=false;
-  openingVideo.volume=1;
-  let openingStarted=false;
+  openingVideo.muted=true;
+  openingVideo.volume=0;
   const playOpeningFilm=()=>{
-    if(openingStarted && !openingVideo.paused) return;
-    openingVideo.muted=false;
-    openingVideo.volume=1;
+    openingVideo.muted=true;
+    openingVideo.volume=0;
     const result=openingVideo.play();
-    if(result&&typeof result.then==='function'){
-      result.then(()=>{openingStarted=true;}).catch(()=>{});
-    }
+    if(result&&typeof result.catch==='function')result.catch(()=>{});
   };
   openingVideo.addEventListener('loadedmetadata',()=>{
     openingVideo.currentTime=5;
     playOpeningFilm();
   },{once:true});
-  // Browsers can restrict autoplay with sound. Retry on the first visitor
-  // interaction without displaying a player or pause button.
   ['pointerdown','keydown','touchstart'].forEach(eventName=>{
     document.addEventListener(eventName,()=>{
-      if(!openingStarted && openingVideo.paused) playOpeningFilm();
+      if(openingVideo.paused)playOpeningFilm();
     },{once:true,passive:true});
   });
 }
