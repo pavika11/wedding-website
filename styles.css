@@ -3041,3 +3041,38 @@ footer>p,.back-top{color:#e7d5b6!important}
 }
 #opening .curtain-reveal-button span{font-size:13px!important}
 #opening .curtain-reveal-button:focus-visible{outline:2px solid #e7ca8e!important;outline-offset:7px!important}
+
+
+/* Final opening-page corrections */
+.topbar .monogram{display:none!important}
+#opening .curtain-reveal-button{
+  pointer-events:auto!important;
+  z-index:30!important;
+  min-width:190px!important;
+  padding:17px 27px!important;
+  color:#fff5e6!important;
+  font:600 10px/1.3 var(--sans)!important;
+  letter-spacing:.22em!important;
+  text-align:center!important;
+  cursor:pointer!important;
+}
+#opening .curtain-reveal-button:before{
+  content:none!important;
+  display:none!important;
+}
+#opening .curtain-reveal-button span{display:none!important}
+#opening .wedding-curtains{z-index:20!important;pointer-events:none!important}
+#opening .curtain-panel{
+  pointer-events:none!important;
+  width:50%!important;
+  transform:translate3d(0,0,0)!important;
+  transition:transform 1.8s cubic-bezier(.7,0,.2,1)!important;
+}
+#opening .wedding-curtains.curtains-open .curtain-left{
+  transform:translate3d(-102%,0,0)!important;
+}
+#opening .wedding-curtains.curtains-open .curtain-right{
+  transform:translate3d(102%,0,0)!important;
+}
+#opening .curtain-tie{display:none!important}
+#opening .curtain-panel:before{content:none!important;display:none!important}
