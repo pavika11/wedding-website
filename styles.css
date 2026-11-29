@@ -3223,3 +3223,11 @@ body *:not(#force-normal-italics)::before,
 body *:not(#force-normal-italics)::after {
   font-style: normal !important;
 }
+
+/* Keep the family invitation line upright, including any inherited emphasis. */
+.hero .hero-quote,
+.hero .hero-quote em,
+.hero .hero-quote strong,
+.hero .hero-quote span {
+  font-style: normal !important;
+}
