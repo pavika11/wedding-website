@@ -2875,3 +2875,41 @@ footer>p,.back-top{color:#e7d5b6!important}
   background:#5b1e2d!important;
   color:#fffaf0!important;
 }
+
+
+/* Nudge the third function illustration slightly lower within its frame */
+.events .function-card.wedding-card .function-card-art img{
+  object-position:center 38%!important;
+}
+/* RSVP phone details sit neatly beneath the WhatsApp submit button */
+.rsvp-form .rsvp-contact{
+  display:block!important;
+  box-sizing:border-box!important;
+  margin:18px 0 0!important;
+  padding:15px 12px 12px!important;
+  border-top:1px solid rgba(183,138,67,.55)!important;
+  background:rgba(255,250,240,.72)!important;
+  text-align:center!important;
+  line-height:1.7!important;
+  font-size:9px!important;
+  letter-spacing:.14em!important;
+  color:#76543d!important;
+}
+.rsvp-form .rsvp-contact strong{
+  font-weight:600!important;
+}
+.rsvp-form .rsvp-contact a{
+  display:inline-block!important;
+  margin:7px 4px 0!important;
+  padding:7px 10px!important;
+  border:1px solid rgba(183,138,67,.58)!important;
+  border-radius:3px!important;
+  background:#fffaf0!important;
+  color:#5b1e2d!important;
+  font:600 12px/1.2 var(--sans)!important;
+  letter-spacing:.03em!important;
+  text-decoration:none!important;
+}
+.rsvp-form .rsvp-phone-separator{
+  color:#9a7a4e!important;
+}
