@@ -1829,3 +1829,110 @@ footer>p,.back-top{color:#d8b9a5}
 @media(max-width:760px){
   #home .hero-image{background-position:55% center !important}
 }
+
+
+/* Watercolour Indian wedding invitation theme */
+:root{
+  --ink:#49382b;--paper:#f8f5eb;--cream:#fffdf5;--gold:#c99a32;
+  --muted:#827565;--line:rgba(174,128,45,.35);
+}
+body{background:#f8f5eb!important;color:#49382b}
+.grain{opacity:.035}
+#home.hero{
+  min-height:790px;
+  color:#49382b!important;
+  background:#f7f5ed!important;
+}
+#home .hero-image{
+  background-image:
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.97) 0 28%,rgba(250,247,237,.78) 58%,rgba(240,237,219,.22) 100%),
+    linear-gradient(180deg,#f8f5eb,#f4f0df) !important;
+  background-size:cover!important;
+  filter:none!important;
+  transform:none!important;
+}
+#home .hero-shade{
+  background:linear-gradient(180deg,rgba(255,253,245,.08),rgba(255,253,245,.16))!important;
+}
+#home .painted-forest{display:none!important}
+#home:before{
+  content:"";
+  position:absolute;inset:18px;
+  border:1px solid rgba(197,148,43,.8);
+  outline:1px solid rgba(197,148,43,.35);
+  outline-offset:5px;
+  border-radius:46% 46% 8px 8px / 13% 13% 8px 8px;
+  pointer-events:none;z-index:1;
+}
+#home:after{
+  content:"✿  ❀  ✿";
+  position:absolute;top:42px;left:50%;transform:translateX(-50%);
+  color:#cf7890;font-size:clamp(22px,3vw,34px);letter-spacing:18px;
+  white-space:nowrap;z-index:2;opacity:.9;
+}
+#home .hero-content{z-index:3}
+#home .hero-family{
+  background:rgba(255,253,246,.9)!important;
+  border:1px solid rgba(197,148,43,.7);
+  outline:1px solid rgba(197,148,43,.28);outline-offset:5px;
+  box-shadow:0 14px 45px rgba(100,76,38,.08)!important;
+}
+#home .hero-family strong,#home .hero-quote{color:#594536!important}
+#home .hero-family span{color:#a77d32!important}
+#home .hero-family small{color:#786957!important}
+#home .hero-quote{font-family:var(--serif);text-shadow:none}
+#home .hero-index,.topbar{color:#72552d!important}
+.topbar{border-bottom-color:rgba(190,145,49,.35)!important;background:rgba(249,246,236,.78)!important}
+.nav a,.sound-toggle{color:#654a2e!important}
+.monogram span,.sound-icon{color:#bd8b2c!important}
+.nav.open{background:#f8f3e7!important}
+.events,.rsvp,.intro{background:#faf7ed!important}
+.section-mark,.eyebrow{color:#a77a2d!important}
+.intro-title h2,.section-heading h2,.family-title,.rsvp h2,
+.event-main h3,.function-card h3,.venue-card h3{color:#594331!important}
+.intro-title h2 em,.section-heading h2 em,.family-title em,.rsvp h2 em{color:#bf7186!important}
+.event-card{border-color:rgba(183,139,55,.34)!important}
+.function-card,.venue-card,.rsvp-form{
+  background:rgba(255,253,246,.94)!important;
+  border:1px solid rgba(194,148,56,.58)!important;
+  box-shadow:0 12px 34px rgba(88,66,35,.07)!important;
+}
+.function-card:before,.venue-card:before{
+  content:"✿";display:block;position:absolute;right:18px;top:12px;
+  color:#cf8294;font-size:19px;opacity:.8;
+}
+.function-card,.venue-card{position:relative}
+.function-card .timeline-date,.function-card .function-attire,
+.event-number,.event-symbol,.venue-pin,.venue-card a{color:#b88931!important}
+.function-card .function-rule{color:#ce8194!important}
+.event-desc,.function-place,.venue-note p:last-child,.venue-card p{color:#786957!important}
+.family{background:#e8eedf!important;position:relative}
+.family:before{
+  content:"❀  ❁  ❀";position:absolute;top:22px;left:50%;
+  transform:translateX(-50%);color:#c9788e;font-size:25px;letter-spacing:15px;
+}
+.family-card{background:#fffaf0!important;border:1px solid rgba(194,148,56,.55)!important}
+.family-flower,.family-and{color:#c9788e!important}
+.family-line{background:#c99a32!important}
+.countdown-band{background:#526b4b!important;border-color:#c99a32!important}
+.countdown-band .eyebrow,.countdown-note{color:#f7e8c7!important}
+.countdown span,.countdown>b{color:#f2c6a9!important}
+.closing{background:#526b4b!important}
+.closing-bg{background:
+  radial-gradient(ellipse at 20% 10%,rgba(225,174,177,.28),transparent 25%),
+  radial-gradient(ellipse at 85% 85%,rgba(214,191,119,.22),transparent 30%),
+  linear-gradient(135deg,#526b4b,#344d39)!important}
+.closing h2,.closing-content>p:not(.eyebrow){color:#fff8e9!important}
+.closing h2 em,.closing .eyebrow{color:#f1d28c!important}
+.outline-button{border-color:#e6ca86!important;color:#fff8e9!important}
+.whatsapp-button{background:#526b4b!important;border-color:#526b4b!important}
+footer{background:#344b38!important}
+.footer-monogram,.footer-names{color:#fff8e9!important}
+.footer-monogram i,.footer-names span{color:#e9c77b!important}
+footer>p,.back-top{color:#e6d9bd!important}
+@media(max-width:760px){
+  #home:before{inset:10px;border-radius:42% 42% 7px 7px / 8% 8% 7px 7px}
+  #home:after{top:25px;letter-spacing:8px}
+  .topbar{background:rgba(249,246,236,.9)!important}
+  .nav{background:#f8f3e7!important}
+}
