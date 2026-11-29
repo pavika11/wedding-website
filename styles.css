@@ -1159,3 +1159,29 @@ footer{background:#102f24;border-top:6px double #bd9254}
 .function-card:hover .function-card-art.miniature-art img{transform:scale(1.035)}
 .function-card-art.miniature-art:before{z-index:2;pointer-events:none}
 @media(max-width:760px){.function-card-art.miniature-art{height:205px;padding:9px}}
+
+
+/* Event artwork fills its ornamental frame; dates get stronger hierarchy */
+.function-card-art.miniature-art{
+  height:300px;
+  padding:0;
+  overflow:hidden;
+  background:#ead9b9;
+}
+.function-card-art.miniature-art img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.function-time{
+  font-size:29px;
+  line-height:1.15;
+  margin-top:8px;
+}
+.function-time em{font-size:20px}
+@media(max-width:760px){
+  .function-card-art.miniature-art{height:230px;padding:0}
+  .function-time{font-size:26px}
+  .function-time em{font-size:18px}
+}
