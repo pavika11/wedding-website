@@ -2778,3 +2778,100 @@ footer>p,.back-top{color:#e7d5b6!important}
     padding:11px!important;
   }
 }
+
+
+/* Final function-card artwork treatment: consistent crop, clean mat and balanced proportions */
+.events .function-cards{
+  align-items:stretch!important;
+  gap:clamp(16px,2vw,24px)!important;
+}
+.events .function-card{
+  border-radius:5px!important;
+  background:#fffaf0!important;
+  border:1px solid #c6a15b!important;
+  box-shadow:0 16px 38px rgba(48,35,29,.11)!important;
+}
+.events .function-card:before{
+  inset:8px!important;
+  border:1px solid rgba(183,138,67,.48)!important;
+}
+.events .function-card > .function-card-art.miniature-art{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  aspect-ratio:4/3!important;
+  padding:9px!important;
+  margin:10px 10px 0!important;
+  width:calc(100% - 20px)!important;
+  background:#f4ead7!important;
+  border:1px solid rgba(183,138,67,.65)!important;
+  overflow:hidden!important;
+}
+.events .function-card > .function-card-art.miniature-art:before{
+  inset:6px!important;
+  border:1px solid rgba(183,138,67,.55)!important;
+  outline:0!important;
+}
+.events .function-card > .function-card-art.miniature-art img{
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 48%!important;
+  background:#f4ead7!important;
+  transition:transform .65s ease!important;
+}
+.events .function-card:hover > .function-card-art.miniature-art img{
+  transform:scale(1.025)!important;
+}
+.events .function-card .function-number{
+  top:19px!important;
+  right:19px!important;
+  z-index:3!important;
+  padding:5px 9px!important;
+  border:1px solid rgba(183,138,67,.75)!important;
+  border-radius:2px!important;
+  background:rgba(255,250,240,.94)!important;
+  color:#76552f!important;
+  font:italic 13px var(--serif)!important;
+}
+.events .function-card-body{
+  padding:25px 20px 28px!important;
+}
+@media(max-width:760px){
+  .events .function-card > .function-card-art.miniature-art{
+    aspect-ratio:4/3!important;
+    margin:9px 9px 0!important;
+    width:calc(100% - 18px)!important;
+  }
+}
+
+/* Make the RSVP phone contacts feel like part of the invitation */
+.rsvp-contact{
+  width:100%!important;
+  margin-top:26px!important;
+  padding:20px 18px 18px!important;
+  border-top:1px solid rgba(183,138,67,.55)!important;
+  background:rgba(255,250,240,.72)!important;
+  color:#76543d!important;
+  text-align:center!important;
+  line-height:1.8!important;
+  letter-spacing:.16em!important;
+  font-size:9px!important;
+}
+.rsvp-contact a{
+  display:inline-block!important;
+  margin:9px 5px 0!important;
+  padding:8px 13px!important;
+  border:1px solid rgba(183,138,67,.58)!important;
+  border-radius:3px!important;
+  background:#fffaf0!important;
+  color:#5b1e2d!important;
+  font:600 13px/1.2 var(--sans)!important;
+  letter-spacing:.04em!important;
+  text-decoration:none!important;
+  transition:background .2s ease,color .2s ease!important;
+}
+.rsvp-contact a:hover{
+  background:#5b1e2d!important;
+  color:#fffaf0!important;
+}
