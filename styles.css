@@ -130,3 +130,61 @@ body.motion-ready .petal-field i{animation-play-state:running}
 .countdown-after-rsvp{margin:90px calc(-1 * 5.5vw) -135px;padding:62px 20px;background:#203c2e;border-top:5px double #b88a51}
 @media(max-width:760px){.forest-gateway{height:150vh}.forest-canopy{width:78%}.forest-left{transform:translateX(calc(var(--forest-open,0)*-110%))}.forest-right{transform:translateX(calc(var(--forest-open,0)*110%))}.forest-reveal-copy h2{font-size:76px}.forest-reveal-copy>p:not(.eyebrow){font-size:18px}.event-extra{font-size:17px}.date-reveal-wrap{margin-top:65px;padding:0 4px}.scratch-card{height:235px}.scratch-under strong{font-size:70px}.countdown-after-rsvp{margin:70px -7vw -85px}.countdown-after-rsvp .countdown{gap:8px}}
 @media(prefers-reduced-motion:reduce){.forest-canopy{transform:none!important}.forest-reveal-copy{opacity:1}.forest-firefly{animation:none}}
+
+/* Hand-painted Indian garden invitation: restrained, botanical, editorial */
+:root{--paper:#f4efe3;--ink:#293b2e;--gold:#a7834f;--serif:'Cormorant Garamond',Georgia,serif;--sans:'DM Sans',Arial,sans-serif}
+body{background:#f4efe3;color:#293b2e}
+.events{background:#f4efe3;position:relative;overflow:hidden}
+.events:before,.events:after{content:"❧  ❀  ❧";position:absolute;color:#b47b68;opacity:.42;font:28px var(--serif);letter-spacing:12px;pointer-events:none}
+.events:before{top:55px;left:8vw}.events:after{bottom:50px;right:8vw}
+.section-heading h2{color:#2e4938}.section-heading h2 em{color:#a35f4e}
+.heading-note{color:#756e56}
+.painted-events{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;border:0}
+.event-card{display:flex;flex-direction:column;gap:0;padding:0;background:#faf6ec;border:1px solid #d5c5a6;outline:1px solid rgba(167,131,79,.35);outline-offset:-7px;box-shadow:0 14px 34px rgba(62,57,39,.07);transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s}
+.event-card:hover{padding:0;transform:translateY(-9px);box-shadow:0 24px 44px rgba(62,57,39,.13)}
+.event-art{height:190px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(circle at 50% 48%,#f7e7bd 0,#e9d7a9 40%,#d6d5ad 100%);border-bottom:1px solid #d5c5a6}
+.event-art:before,.event-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(103,112,72,.55);border-radius:50%;transform:rotate(45deg) scaleX(.65)}
+.event-art:after{width:140px;height:140px;transform:rotate(-45deg) scaleX(.65)}
+.event-art-number{position:absolute;top:17px;left:20px;color:#7e7954;font:italic 17px var(--serif)}
+.event-art-icon{z-index:1;color:#9b5f4d;font:56px var(--serif);text-shadow:0 2px #f8edcf}
+.event-art-caption{position:absolute;bottom:16px;z-index:1;color:#69734d;font-size:7px;letter-spacing:.24em}
+.event-haldi .event-art{background:radial-gradient(circle at 50% 48%,#fff0c0,#efd48d 50%,#d5c78e)}
+.event-wedding .event-art{background:radial-gradient(circle at 50% 48%,#f6dfd0,#d7b8a1 52%,#b5b99a)}
+.event-main{padding:28px 25px 30px;flex:1}
+.event-main .eyebrow{font-size:7px;letter-spacing:.17em;color:#9a7950;margin:0 0 12px}
+.event-main h3{font:500 43px/.95 var(--serif);color:#2d4937;margin:0 0 15px}
+.event-desc{font:italic 17px/1.48 var(--serif);color:#746d59;min-height:76px;margin:0 0 22px}
+.event-meta{display:grid;gap:13px;border-top:1px solid #dfd3bc;padding-top:17px}
+.event-meta span{font-size:7px;letter-spacing:.18em;color:#9b7951}
+.event-meta b{font:500 14px var(--serif);letter-spacing:0;color:#3e4b36;margin-top:4px}
+.event-side,.event-number,.event-open,.event-extra{display:none!important}
+.venue-note{padding:22px 32px;border:1px solid #d4c3a4;background:#eee7d7;max-width:560px}
+.venue-note h4{color:#304b37}.venue-note p:last-child{color:#746b56}
+.forest-gateway{height:155vh;position:relative;background:#e8e2ce;color:#2e4937}
+.forest-sticky{height:100vh;position:sticky;top:0;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at center,#f4e8cb 0,#e8e2ce 60%,#d9ddc8 100%)}
+.forest-wash{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(155,164,111,.25),transparent 55%)}
+.forest-tree{position:absolute;top:0;width:min(47vw,650px);height:100%;z-index:2;overflow:visible;will-change:transform}
+.forest-tree-left{left:0;transform:translateX(calc(var(--forest-open,0)*-83%))}
+.forest-tree-right{right:0;transform:scaleX(-1) translateX(calc(var(--forest-open,0)*-83%))}
+.forest-copy{position:relative;z-index:1;text-align:center;width:min(560px,82vw);padding:30px;opacity:calc(.28 + var(--forest-open,0)*.72)}
+.forest-copy h2{font:400 clamp(62px,8vw,105px)/.82 var(--serif);margin:22px 0;color:#2e4937;letter-spacing:-.04em}
+.forest-copy h2 em{font-style:italic;color:#a35f4e}
+.forest-copy .eyebrow{font-size:8px;letter-spacing:.24em;color:#9a7950}
+.forest-flourish{font:24px var(--serif);color:#a7834f}
+.forest-copy p{font:italic 17px var(--serif);color:#766e57}
+.storybook{background:#eee7d9}
+.storybook-head h2{color:#2e4937}
+.storybook-art{border:1px solid #d8c7a9;outline:1px solid rgba(167,131,79,.25);outline-offset:-7px}
+.intro{background:#f7f2e8}
+.family{background:#e7e1cf}
+.family-card{background:rgba(250,247,237,.35);border-color:rgba(93,104,70,.35)}
+.family-card h3{color:#2d4937}
+.rsvp{background:#f7f2e8}
+.countdown-after-rsvp{margin:75px calc(-1 * 10vw) -135px;padding:62px 20px;background:#2e4937;border-top:4px double #b99a66}
+.countdown-after-rsvp .eyebrow{color:#dfc99f}
+@media(max-width:760px){
+ .painted-events{grid-template-columns:1fr;max-width:430px;gap:24px}
+ .event-art{height:155px}.event-main{padding:24px 23px 26px}.event-desc{min-height:0}
+ .forest-gateway{height:130vh}.forest-tree{width:66vw}.forest-copy h2{font-size:70px}
+ .countdown-after-rsvp{margin:60px -7vw -85px}
+}
