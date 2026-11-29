@@ -80,31 +80,30 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Autoplay the opening clip with sound. Keep the requested one-second excerpt.
+// Start the opening film at 00:05 and let it play through to the end.
 const openingVideo=document.querySelector('.opening-film-video');
 if(openingVideo){
   openingVideo.muted=false;
   openingVideo.volume=1;
+  let openingStarted=false;
   const playOpeningFilm=()=>{
+    if(openingStarted && !openingVideo.paused) return;
     openingVideo.muted=false;
     openingVideo.volume=1;
-    if(openingVideo.currentTime>=1)openingVideo.currentTime=0;
     const result=openingVideo.play();
-    if(result&&typeof result.catch==='function')result.catch(()=>{});
+    if(result&&typeof result.then==='function'){
+      result.then(()=>{openingStarted=true;}).catch(()=>{});
+    }
   };
   openingVideo.addEventListener('loadedmetadata',()=>{
-    openingVideo.currentTime=0;
+    openingVideo.currentTime=5;
     playOpeningFilm();
   },{once:true});
-  // If audible autoplay is blocked, retry silently in the UI on the first
-  // real interaction; no play/pause control is displayed.
+  // Browsers can restrict autoplay with sound. Retry on the first visitor
+  // interaction without displaying a player or pause button.
   ['pointerdown','keydown','touchstart'].forEach(eventName=>{
-    document.addEventListener(eventName,playOpeningFilm,{once:true,passive:true});
-  });
-  openingVideo.addEventListener('timeupdate',()=>{
-    if(openingVideo.currentTime>=1){
-      openingVideo.pause();
-      openingVideo.currentTime=1;
-    }
+    document.addEventListener(eventName,()=>{
+      if(!openingStarted && openingVideo.paused) playOpeningFilm();
+    },{once:true,passive:true});
   });
 }
