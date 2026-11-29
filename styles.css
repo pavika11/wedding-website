@@ -1151,3 +1151,11 @@ footer{background:#102f24;border-top:6px double #bd9254}
   .timeline-head,.venues-heading{padding:48px 0 25px}
   .topbar:after{font-size:13px;bottom:-11px}
 }
+
+
+/* Real event artwork from /assets */
+.function-card-art.miniature-art{height:260px;display:flex;align-items:center;justify-content:center;padding:12px;background:#ead9b9}
+.function-card-art.miniature-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:saturate(.96);transition:transform .65s ease}
+.function-card:hover .function-card-art.miniature-art img{transform:scale(1.035)}
+.function-card-art.miniature-art:before{z-index:2;pointer-events:none}
+@media(max-width:760px){.function-card-art.miniature-art{height:205px;padding:9px}}
