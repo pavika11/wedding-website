@@ -66,11 +66,12 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Keep the opening video muted and synchronize it with the separate wedding song.
+// The first page begins behind closed curtains. One click opens them and starts playback.
 const music=document.getElementById('musicFrame');
 const openingVideo=document.querySelector('.opening-film-video');
+const revealButton=document.querySelector('.curtain-reveal-button');
 let weddingMusicPlayer=null;
-let firstGestureHandled=false;
+let revealStarted=false;
 
 const playOpeningVideo=()=>{
   if(!openingVideo)return;
@@ -79,78 +80,49 @@ const playOpeningVideo=()=>{
   const result=openingVideo.play();
   if(result&&typeof result.catch==='function')result.catch(()=>{});
 };
-
 const startWeddingMusic=()=>{
   if(weddingMusicPlayer&&typeof weddingMusicPlayer.playVideo==='function'){
     weddingMusicPlayer.seekTo(5,true);
     weddingMusicPlayer.playVideo();
   }else if(music&&music.contentWindow){
-    music.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[5,true]}), '*');
+    music.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[5,true]}),'*');
     music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
   }
 };
-
-// Try audible autoplay immediately when the YouTube player is ready.
 if(music){
   window.onYouTubeIframeAPIReady=()=>{
-    weddingMusicPlayer=new YT.Player('musicFrame',{
-      events:{
-        onReady:()=>{
-          if(openingVideo&&openingVideo.readyState>=1){
-            openingVideo.currentTime=5;
-            playOpeningVideo();
-          }
-          startWeddingMusic();
-        }
-      }
-    });
+    weddingMusicPlayer=new YT.Player('musicFrame',{events:{onReady:()=>{}}});
+    if(revealStarted)startWeddingMusic();
   };
   const youtubeApi=document.createElement('script');
   youtubeApi.src='https://www.youtube.com/iframe_api';
   youtubeApi.async=true;
   document.head.appendChild(youtubeApi);
 }
-
-// If the browser blocks sound autoplay, use the visitor's first interaction
-// to restart both from the same five-second point together.
-const syncWeddingPlayback=()=>{
-  if(firstGestureHandled)return;
-  firstGestureHandled=true;
-  if(openingVideo){
-    try{openingVideo.currentTime=5;}catch(error){}
-    playOpeningVideo();
-  }
-  startWeddingMusic();
-};
-['pointerdown','keydown','touchstart'].forEach(eventName=>{
-  document.addEventListener(eventName,syncWeddingPlayback,{once:true,passive:true});
-});
-
-// The opening film is always silent; the separate wedding song supplies the audio.
 if(openingVideo){
+  openingVideo.pause();
   openingVideo.muted=true;
   openingVideo.volume=0;
   openingVideo.addEventListener('loadedmetadata',()=>{
-    openingVideo.currentTime=5;
-    playOpeningVideo();
+    try{openingVideo.currentTime=5;}catch(error){}
   },{once:true});
 }
-
-
-// Open the full-width curtains immediately when the invitation (page two) enters the viewport.
-const invitationPage=document.querySelector('#home');
-const weddingCurtains=document.querySelector('.wedding-curtains');
-if(invitationPage&&weddingCurtains){
- const openCurtains=()=>weddingCurtains.classList.add('curtains-open');
- if('IntersectionObserver' in window){
-  const curtainObserver=new IntersectionObserver(entries=>{
-   if(entries.some(entry=>entry.isIntersecting)){
-    openCurtains();
-    curtainObserver.disconnect();
-   }
-  },{threshold:0.12});
-  curtainObserver.observe(invitationPage);
- }else{
-  openCurtains();
- }
+if(revealButton){
+  revealButton.addEventListener('click',()=>{
+    if(revealStarted)return;
+    revealStarted=true;
+    document.querySelector('.wedding-curtains')?.classList.add('curtains-open');
+    revealButton.classList.add('is-hidden');
+    if(openingVideo){
+      const startVideo=()=>{
+        try{openingVideo.currentTime=5;}catch(error){}
+        playOpeningVideo();
+      };
+      if(openingVideo.readyState>=1)startVideo();
+      else openingVideo.addEventListener('loadedmetadata',startVideo,{once:true});
+    }
+    startWeddingMusic();
+  });
 }
+
+// Curtains are now part of the opening film and are opened by the reveal button.
