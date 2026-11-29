@@ -2724,3 +2724,57 @@ footer>p,.back-top{color:#e7d5b6!important}
   .venue-cards .venue-card{width:min(100%,420px)!important;padding:9px 9px 25px!important}
   .venue-cards .venue-photo{height:220px!important;margin-bottom:20px!important}
 }
+
+
+/* Consistent framed artwork across Sangeet, Haldi and Wedding cards */
+.events .function-card > .function-card-art.miniature-art{
+  position:relative!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:clamp(230px,25vw,300px)!important;
+  min-height:clamp(230px,25vw,300px)!important;
+  max-height:clamp(230px,25vw,300px)!important;
+  aspect-ratio:4/3!important;
+  flex:0 0 auto!important;
+  box-sizing:border-box!important;
+  padding:14px!important;
+  margin:0!important;
+  overflow:hidden!important;
+  background:#f8f0e3!important;
+  border:1px solid rgba(183,138,67,.7)!important;
+  border-bottom:1px solid rgba(183,138,67,.7)!important;
+}
+.events .function-card > .function-card-art.miniature-art:before{
+  content:""!important;
+  position:absolute!important;
+  inset:7px!important;
+  display:block!important;
+  border:1px solid rgba(183,138,67,.65)!important;
+  outline:1px solid rgba(183,138,67,.18)!important;
+  outline-offset:3px!important;
+  pointer-events:none!important;
+  z-index:2!important;
+}
+.events .function-card > .function-card-art.miniature-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  transform:none!important;
+}
+@media(max-width:760px){
+  .events .function-card > .function-card-art.miniature-art{
+    height:220px!important;
+    min-height:220px!important;
+    max-height:220px!important;
+    padding:11px!important;
+  }
+}
