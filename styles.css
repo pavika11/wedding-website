@@ -2140,3 +2140,40 @@ footer>p,.back-top{color:#e6d9bd!important}
 @media(max-width:760px){
   .wedding-card > .function-card-art.miniature-art{height:230px!important}
 }
+
+
+/* Match all three celebration illustrations to one consistent image frame */
+.function-card > .function-card-art.miniature-art{
+  flex:0 0 auto!important;
+  display:block!important;
+  width:100%!important;
+  height:clamp(220px,24vw,300px)!important;
+  min-height:clamp(220px,24vw,300px)!important;
+  max-height:clamp(220px,24vw,300px)!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  background:#f4eadb!important;
+}
+.function-card > .function-card-art.miniature-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  transform:none!important;
+}
+@media(max-width:760px){
+  .function-card > .function-card-art.miniature-art{
+    height:230px!important;
+    min-height:230px!important;
+    max-height:230px!important;
+  }
+}
