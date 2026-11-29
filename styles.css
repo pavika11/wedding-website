@@ -2076,3 +2076,32 @@ footer>p,.back-top{color:#e6d9bd!important}
   .topbar{background:rgba(250,247,237,.96)!important}
   .nav{background:#faf6e9!important}
 }
+
+
+/* Keep the wedding illustration neatly aligned inside its event card */
+.wedding-card .function-card-art.miniature-art{
+  width:100%!important;
+  aspect-ratio:4/3!important;
+  height:auto!important;
+  padding:0!important;
+  margin:0!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  background:#f4eadb!important;
+  border:0!important;
+  border-bottom:1px solid rgba(194,148,56,.45)!important;
+}
+.wedding-card .function-card-art.miniature-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:100%!important;
+  margin:0!important;
+  object-fit:contain!important;
+  object-position:center center!important;
+  transform:none!important;
+}
