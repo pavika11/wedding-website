@@ -1326,3 +1326,215 @@ footer{background:#102f24;border-top:6px double #bd9254}
   .opening-film-art{width:100%;padding:0 !important}
   .opening-film-video{height:auto;max-height:58svh;min-height:0;aspect-ratio:16 / 9;object-fit:contain}
 }
+
+
+/* 2026 editorial wedding refresh: quiet, modern, Indian warmth */
+:root{
+  --ink:#202b25;
+  --paper:#f7f5ef;
+  --cream:#fbfaf6;
+  --gold:#b58a58;
+  --muted:#77766c;
+  --line:rgba(32,43,37,.14);
+  --folio-green:#244638;
+  --folio-red:#a45e55;
+}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{background:var(--paper);color:var(--ink);font-weight:400}
+.grain{opacity:.025}
+.topbar{
+  position:absolute;top:0;left:0;z-index:20;height:76px;
+  padding:0 clamp(22px,5vw,76px);
+  background:linear-gradient(180deg,rgba(17,29,23,.45),transparent);
+  border:0;backdrop-filter:none;color:#fff;
+}
+.monogram{font-size:27px;letter-spacing:.02em}
+.monogram span{color:#e4c99c}
+.nav{gap:clamp(18px,3vw,42px)}
+.nav a,.sound-toggle{font-size:10px;letter-spacing:.12em;color:#fff}
+.nav a{opacity:.92}
+.sound-icon{color:#e4c99c}
+.menu-toggle span{background:#fff}
+
+/* Seamless, edge-to-edge opening film */
+.opening-film{
+  min-height:100svh;height:auto;padding:76px 0 54px;
+  justify-content:center;gap:0;overflow:hidden;
+  background:#17251f;color:#f8f4ec;
+}
+.opening-film:before,.opening-film:after{content:none !important}
+.opening-film-art{
+  position:relative;z-index:1;width:100%;max-width:none;
+  margin:0;padding:0 !important;border:0 !important;outline:0 !important;
+  background:transparent !important;box-shadow:none !important;
+  animation:opening-art-in 1s ease both;
+}
+.opening-film-art:before{content:none !important}
+.opening-film-video{
+  display:block;width:100%;height:auto;
+  max-height:76svh;min-height:0;aspect-ratio:auto;
+  object-fit:contain;object-position:center;
+  background:transparent;border:0;border-radius:0;box-shadow:none;
+}
+.opening-film-caption{padding:24px 18px 0;gap:8px;color:#f7f1e6}
+.opening-film-caption>span,.opening-film-caption small{
+  color:#d2b88d;font-size:9px;letter-spacing:.22em
+}
+.opening-film-caption>b{
+  color:#fffaf0;font-size:clamp(38px,5vw,64px);font-weight:500;
+  letter-spacing:-.035em
+}
+.opening-film-caption>b em{color:#d5b18b}
+.opening-film-caption p{color:rgba(250,245,235,.78);font-size:clamp(16px,1.7vw,20px)}
+.opening-film-caption small{margin-top:8px;color:rgba(245,235,218,.65)}
+.opening-film-index{left:clamp(22px,4vw,58px);bottom:22px;color:rgba(255,250,240,.6)}
+.opening-film-index span{color:#d2b88d}
+.opening-film-cue{right:clamp(22px,4vw,58px);bottom:16px;color:#e5c99d}
+
+/* A lighter, contemporary invitation rather than a vintage poster */
+.hero{
+  min-height:760px;height:min(900px,100svh);
+  background:#244638;color:#fffaf0;
+}
+.hero-image{filter:saturate(.72) brightness(.72)}
+.hero-shade{background:linear-gradient(180deg,rgba(13,31,23,.2),rgba(13,31,23,.22) 42%,rgba(13,31,23,.78))}
+.hero-content{width:min(100% - 40px,960px);padding:110px 20px 100px}
+.hero-family{
+  display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  gap:clamp(18px,4vw,58px);width:min(760px,100%);
+  padding:28px clamp(16px,3vw,38px);margin:20px auto 30px;
+  background:rgba(250,247,239,.96) !important;
+  border:0 !important;outline:0 !important;border-radius:2px;
+  box-shadow:0 18px 55px rgba(10,24,17,.18);
+}
+.hero-family:before,.hero-family:after{content:none !important}
+.hero-family strong{color:#244638 !important;font-size:clamp(34px,4vw,48px) !important}
+.hero-family span{color:#a45e55 !important;font-size:9px !important}
+.hero-family small{color:#514b40 !important;font-size:clamp(13px,1.4vw,16px) !important}
+.hero-family>b{color:#a45e55 !important}
+.hero-quote{color:#fff8e9;font-size:clamp(18px,2vw,23px);max-width:650px;margin:24px auto}
+.scroll-cue{color:#f3e8d4}
+.hero-index{color:rgba(255,250,240,.72)}
+
+/* More whitespace, cleaner type and quieter dividers */
+.section-pad{padding:clamp(76px,9vw,132px) clamp(22px,8vw,120px)}
+.section-mark{color:#a45e55;border-color:var(--line);font-size:9px;letter-spacing:.15em}
+.intro,.events,.rsvp{background:#f7f5ef}
+.intro-grid{gap:10%;padding:90px 4% 70px}
+.intro-title h2,.section-heading h2,.family-title,.rsvp h2{
+  color:#253c31;font-weight:500;letter-spacing:-.045em
+}
+.intro-title h2 em,.section-heading h2 em,.family-title em,.rsvp h2 em{color:#a45e55}
+.intro-copy p,.event-desc,.rsvp-copy{color:#66665e}
+.section-heading{padding:65px 0 52px}
+.section-heading .eyebrow,.eyebrow{color:#a45e55;letter-spacing:.17em}
+.heading-note{color:#77766c}
+.event-list{max-width:1120px;border-color:var(--line)}
+.event-card{
+  grid-template-columns:48px minmax(0,1fr) 130px;
+  gap:24px;padding:34px 12px;border-color:var(--line)
+}
+.event-card:hover{padding-left:12px;padding-right:12px}
+.event-number{color:#a45e55}
+.event-main h3{font-size:clamp(38px,4vw,52px);color:#244638}
+.event-desc{font-size:18px}
+.event-meta span{color:#a45e55}
+.event-meta b{color:#343b34}
+.event-side{border-color:var(--line)}
+.event-symbol{color:#a45e55}
+.event-side p{color:#77766c}
+.venue-note{margin-top:54px}
+.venue-note h4{color:#244638}
+.venue-note p:last-child{color:#6c6b62}
+
+/* Event cards: editorial image-led panels, not ornate frames */
+.function-card{
+  border:1px solid rgba(36,70,56,.13) !important;
+  border-radius:4px !important;
+  background:#fffdf8 !important;
+  box-shadow:0 10px 34px rgba(39,48,39,.06) !important;
+  overflow:hidden;
+}
+.function-card:before,.function-card:after{content:none !important}
+.function-card-art.miniature-art{
+  aspect-ratio:4/3;height:auto !important;padding:0 !important;
+  border:0 !important;border-radius:0;background:#eee8dc;
+}
+.function-card-art.miniature-art:before,.function-card-art.miniature-art:after{content:none !important}
+.function-card-art.miniature-art img{object-fit:cover !important}
+.function-card-body{padding:28px clamp(18px,2.6vw,34px) 32px}
+.function-card .timeline-date{color:#a45e55 !important;font:600 10px var(--sans) !important;letter-spacing:.16em}
+.function-card .function-overline{color:#8c806e}
+.function-card h3,.function-card-body h3{color:#244638}
+.function-card .function-rule{color:#b58a58}
+.function-time{color:#283d32}
+.function-place{color:#625f55}
+.function-attire{color:#a45e55}
+.function-attire b{color:#45483f}
+
+/* Family section feels warm and contemporary */
+.family{background:#eceee6}
+.family-card{
+  background:transparent !important;border:0 !important;outline:0 !important;
+  border-top:1px solid rgba(36,70,56,.2) !important;
+  border-bottom:1px solid rgba(36,70,56,.2) !important;
+  box-shadow:none !important;
+}
+.family-card h3{color:#244638}
+.family-flower,.family-and{color:#a45e55}
+.parents{color:#5d5b52}
+.family-line{background:#b58a58}
+
+/* Venue tiles and RSVP */
+.venue-card{
+  border:1px solid rgba(36,70,56,.14) !important;
+  border-radius:4px !important;background:#fffdf8 !important;
+  box-shadow:0 10px 32px rgba(39,48,39,.05) !important;
+}
+.venue-card>span{color:#a45e55}
+.venue-card h3{color:#244638}
+.venue-card p{color:#69685f}
+.venue-card a{color:#a45e55;border-color:#b58a58}
+.rsvp{background:#f7f5ef}
+.rsvp-form{
+  border:1px solid rgba(36,70,56,.18) !important;outline:0 !important;
+  background:#fffdf8 !important;box-shadow:0 12px 36px rgba(39,48,39,.06)
+}
+.rsvp-form label,.rsvp-form legend{color:#55594f}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{
+  border:1px solid rgba(36,70,56,.2);background:#fbfaf6
+}
+.whatsapp-button{background:#244638;border:0;border-radius:3px}
+.closing{border:0;background:#244638}
+.closing-bg{background-image:linear-gradient(rgba(20,45,34,.58),rgba(20,45,34,.7)),url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=2200&q=85')}
+.closing h2 em{color:#e0c49a}
+footer{background:#1d3329;border:0}
+footer>p{color:rgba(255,250,240,.6)}
+.footer-monogram,.footer-names{color:#fffaf0}
+
+/* Responsive refinement */
+@media(max-width:760px){
+  .topbar{height:68px;padding:0 20px;background:linear-gradient(180deg,rgba(17,29,23,.5),transparent)}
+  .nav{top:68px;background:#1d3329}
+  .opening-film{min-height:100svh;padding:68px 0 62px}
+  .opening-film-video{width:100%;max-height:66svh;height:auto;object-fit:contain}
+  .opening-film-caption{padding:20px 22px 0}
+  .opening-film-caption>b{font-size:42px}
+  .opening-film-caption p{font-size:16px}
+  .hero{height:auto;min-height:720px}
+  .hero-content{width:100%;padding:105px 22px 105px}
+  .hero-family{grid-template-columns:1fr;gap:14px;padding:24px 18px;margin:12px auto 26px}
+  .hero-family>b{font-size:24px !important;line-height:.8}
+  .hero-family strong{font-size:34px !important}
+  .hero-family small{font-size:13px !important}
+  .event-card{grid-template-columns:26px minmax(0,1fr);gap:12px;padding:28px 0}
+  .event-main h3{font-size:40px}
+  .function-card-art.miniature-art{aspect-ratio:4/3;height:auto !important}
+  .function-card-body{padding:23px 20px 26px}
+  .family-grid{grid-template-columns:1fr;gap:14px}
+  .family-and{font-size:30px}
+  .venue-cards{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening-film-art{animation:none}
+}
