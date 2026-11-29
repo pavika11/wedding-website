@@ -797,3 +797,198 @@ footer{background:#203b30;border-top:5px double #c69a52}
 .haldi-art{background-image:linear-gradient(145deg,#f2e3ad,#f8edcb)}
 .wedding-art{background-image:linear-gradient(145deg,#ead0c5,#f4e4d5)}
 @media(max-width:760px){.function-card-art.miniature-art{height:178px}.function-card-art.miniature-art svg{max-height:178px}}
+
+
+/* Royal miniature-folio theme: antique ivory, emerald, vermilion and aged gold */
+:root{
+  --ink:#33271f;
+  --paper:#f3e8d2;
+  --cream:#fbf3e3;
+  --gold:#b88a45;
+  --muted:#806b53;
+  --line:rgba(101,66,39,.25);
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'DM Sans',Arial,sans-serif;
+  --folio-green:#203f32;
+  --folio-red:#913d3c;
+  --folio-gold:#bd914d;
+  --folio-ivory:#f7eedc;
+}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink)}
+.grain{opacity:.075;mix-blend-mode:multiply}
+.topbar{
+  background:rgba(29,59,45,.96);
+  border-bottom:1px solid rgba(221,185,119,.65);
+  box-shadow:0 4px 22px rgba(30,39,27,.12);
+}
+.monogram,.footer-monogram{font-family:var(--serif);letter-spacing:.1em}
+.monogram span,.sound-icon,.footer-monogram i,.footer-names span{color:#e3bd78}
+.nav a{color:#fff2d8}
+.hero{
+  background:var(--folio-green);
+  border-bottom:7px double var(--folio-gold);
+}
+.hero-image{
+  background-image:
+    radial-gradient(ellipse at 50% 16%,rgba(229,183,104,.3),transparent 34%),
+    linear-gradient(145deg,rgba(28,64,47,.2),rgba(111,54,47,.22)),
+    linear-gradient(180deg,#294b38 0%,#61704a 58%,#a96e48 100%);
+  filter:none;
+}
+.hero-shade{background:linear-gradient(180deg,rgba(18,43,31,.38),rgba(18,43,31,.08) 43%,rgba(17,37,28,.76))}
+.hero-content:before{color:#edca88;text-shadow:0 2px 12px rgba(30,22,15,.25)}
+.hero-family{
+  background:rgba(249,239,217,.96);
+  border:1px solid var(--folio-gold);
+  outline:1px solid rgba(189,145,77,.65);
+  outline-offset:-7px;
+  box-shadow:0 20px 48px rgba(17,33,24,.25);
+}
+.hero-family strong{color:var(--folio-green)}
+.hero-family span,.hero-kicker{color:var(--folio-red)}
+.hero-family small{color:#6e5944}
+.hero-family>b{color:var(--folio-red)}
+.hero h1,.hero h1 i{color:#f8e8c7}
+.hero-rule span,.scroll-cue i{background:#dfb96f}
+.hero-quote{color:#f7e9cf}
+.opening-film{
+  background-color:#f1e5ce;
+  background-image:
+    radial-gradient(ellipse at 50% 0,rgba(154,62,57,.12),transparent 42%),
+    radial-gradient(ellipse at 0 100%,rgba(37,77,54,.15),transparent 35%),
+    repeating-linear-gradient(0deg,rgba(120,84,47,.025) 0 1px,transparent 1px 5px);
+}
+.opening-film:before{
+  border:1px solid var(--folio-gold);
+  outline:1px solid rgba(145,61,60,.3);
+  outline-offset:6px;
+}
+.opening-film-art{
+  background:#fff7e6;
+  border:2px solid var(--folio-gold);
+  outline:1px solid rgba(145,61,60,.42);
+  outline-offset:5px;
+  box-shadow:0 24px 58px rgba(78,48,27,.2),inset 0 0 0 7px #f1e2c5;
+}
+.opening-film-art:before{border:1px solid rgba(145,61,60,.38)}
+.opening-film-caption>span,.opening-film-caption small{color:#926b38}
+.opening-film-caption>b{color:var(--folio-green)}
+.opening-film-caption>b em,.opening-film-caption p,.opening-film-index,.opening-film-cue{color:var(--folio-red)}
+.section-pad{position:relative}
+.intro,.events,.rsvp{background:#f7efdf}
+.intro:before,.events:before,.rsvp:before{
+  inset:14px;
+  border:1px solid rgba(172,127,66,.34);
+  border-radius:0;
+}
+.intro:after,.events:after,.rsvp:after{
+  content:"✿";
+  color:#a34e42;
+  opacity:.72;
+}
+.section-mark{color:#95613c;border-color:rgba(141,91,52,.3)}
+.intro-title h2,.section-heading h2,.family-title,.rsvp h2{color:#382a20}
+.intro-title h2 em,.section-heading h2 em,.family-title em,.rsvp h2 em,.closing h2 em{color:var(--folio-red)}
+.intro-copy p,.heading-note,.event-desc,.venue-card blockquote,.rsvp-copy{color:#705d49}
+.ornament,.signature{color:#a64d40}
+.signature strong{color:var(--folio-green)}
+.date-stamp{border-color:var(--line);color:#856c4d}
+.date-stamp strong{color:var(--folio-red)}
+.storybook{
+  background-color:#e9ddc4;
+  background-image:
+    radial-gradient(ellipse at 8% 12%,rgba(160,69,56,.12),transparent 32%),
+    radial-gradient(ellipse at 92% 88%,rgba(39,83,56,.14),transparent 34%),
+    repeating-linear-gradient(90deg,rgba(120,83,47,.025) 0 1px,transparent 1px 7px);
+}
+.storybook:before,.family:before{border:1px solid rgba(164,119,61,.42)}
+.storybook-head h2 em{color:var(--folio-red)}
+.storybook-art,.memory-card{
+  background:#fff6e5;
+  border:1px solid var(--folio-gold);
+  box-shadow:0 17px 42px rgba(75,49,29,.14);
+}
+.storybook-caption,.memory-card figcaption span{color:#906a3d}
+.storybook-caption span:nth-child(2){color:var(--folio-red)}
+.countdown-band{
+  background:var(--folio-green);
+  border-top:6px double #c69b58;
+  border-bottom:6px double #c69b58;
+}
+.countdown-band:before{color:#e8c47f}
+.countdown-band .eyebrow,.countdown-note,.countdown span{color:#f0dfbc}
+.events{background:#f7efdf}
+.timeline-head h2,.venues-heading h2{color:#3a2c21}
+.timeline-head h2 em,.venues-heading h2 em{color:var(--folio-red)}
+.event-number,.event-meta span,.function-card .timeline-date{color:#9d7040}
+.event-main h3,.function-card h3{color:var(--folio-green)}
+.event-desc{color:#74604b}
+.event-meta b{color:#4b392a}
+.event-side{border-color:var(--line)}
+.event-symbol{color:var(--folio-red)}
+.function-card{
+  background:#fbf3e3;
+  border:1px solid #bd914d;
+  box-shadow:0 15px 38px rgba(66,45,27,.13);
+}
+.function-card:before{border:1px solid rgba(155,99,53,.5)}
+.function-card-art.miniature-art{
+  background-color:#ead8b7;
+  border-bottom:1px solid rgba(155,99,53,.4);
+}
+.function-card-art.miniature-art:before{border-color:rgba(145,61,60,.48);box-shadow:0 0 0 4px rgba(255,247,222,.35),inset 0 0 0 4px rgba(255,247,222,.3)}
+.function-card-art.miniature-art:after{border-color:rgba(145,61,60,.42)}
+.miniature-art .arch{fill:#b77e51;stroke:#784735}
+.miniature-art .arch-inner{fill:#f4e7c9;stroke:#d0a968}
+.miniature-art .drape{fill:#963e43;stroke:#71343a}
+.miniature-art .floor{fill:#c5a064;stroke:#8e6843}
+.miniature-art .plant{fill:#55734a;stroke:#35583b}
+.miniature-art .musician,.miniature-art .dancer,.miniature-art .woman,.miniature-art .bride,.miniature-art .groom{fill:#b76d4b;stroke:#713f35}
+.miniature-art .instrument,.miniature-art .haldi-bowl{fill:#d5a74f;stroke:#754a35}
+.miniature-art .sparkles,.miniature-art .petals,.miniature-art .border-flower{fill:#e4bd70;stroke:#9a633e}
+.miniature-art .mandap{stroke:#9b573e}
+.miniature-art .fire{fill:#d75b32;stroke:#9c3d2c}
+.sangeet-card .function-card-art{background-image:linear-gradient(145deg,#e8d0ad,#f5e6c7)}
+.haldi-card .function-card-art{background-image:linear-gradient(145deg,#f0dfaa,#faf0cf)}
+.wedding-card .function-card-art{background-image:linear-gradient(145deg,#e8cec0,#f5e5d6)}
+.function-time{color:#315d43}
+.function-place{color:#70543e}
+.function-attire{border-color:#d2b47b;color:#98503e}
+.function-attire b{color:#315d43}
+.venue-card{
+  background:#fbf3e3;
+  border:1px solid #bd914d;
+  outline:1px solid rgba(174,132,65,.28);
+  box-shadow:0 15px 36px rgba(67,46,28,.12);
+}
+.venue-card h3,.venue-card>p:nth-of-type(3){color:var(--folio-green)}
+.venue-card>.eyebrow,.venue-card>p:nth-of-type(2){color:var(--folio-red)}
+.venue-card blockquote{color:#705d49}
+.family{background:#e2dfc7}
+.family-card{background:#fbf3e3;border:1px solid #bd914d;box-shadow:0 12px 30px rgba(58,65,42,.1)}
+.family-card h3{color:var(--folio-green)}
+.family-flower,.family-and{color:var(--folio-red)}
+.closing{background:var(--folio-green)}
+.closing-bg{
+  background-image:
+    radial-gradient(ellipse at 50% 18%,rgba(214,169,94,.22),transparent 48%),
+    linear-gradient(145deg,#203f32,#315a42 58%,#713d42);
+}
+.closing:before{color:#edc77d}
+.closing h2 em,.closing .eyebrow{color:#efcb88}
+.outline-button{border-color:#e5c27e;color:#fff1d7}
+.outline-button:hover{background:#e5c27e;color:#203f32}
+.rsvp{background:#f7efdf}
+.rsvp-details h3{color:var(--folio-green)}
+.rsvp-details>a:not(.whatsapp-button){color:var(--folio-red)}
+.whatsapp-button{background:var(--folio-green);border-color:#bd914d;color:#fff1d7}
+.whatsapp-button:hover{background:#f7efdf;color:var(--folio-green)}
+footer{background:#1d392d;border-top:6px double #bd914d}
+.footer-names{color:#f4e7cc}
+@media(max-width:760px){
+  .topbar{background:rgba(29,59,45,.98)}
+  .nav{background:#203f32}
+  .opening-film{background-color:#f1e5ce}
+  .function-card-art.miniature-art{height:178px}
+}
