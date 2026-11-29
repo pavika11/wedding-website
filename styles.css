@@ -2623,3 +2623,10 @@ footer>p,.back-top{color:#e7d5b6!important}
  outline:0!important;
  box-shadow:none!important;
 }
+
+
+/* Remove the ornamental badge hanging below the top navigation */
+.topbar::after{
+  content:none!important;
+  display:none!important;
+}
