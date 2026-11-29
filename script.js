@@ -41,7 +41,28 @@ document.querySelectorAll('.photo-page img').forEach(img=>img.addEventListener('
 const photoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');photoObserver.unobserve(entry.target)}}),{threshold:.14});
 document.querySelectorAll('.photo-page').forEach((el,i)=>{el.style.transitionDelay=(i%3)*130+'ms';photoObserver.observe(el)});
 
+const scratchCard=document.getElementById('scratchCard');
+const scratchCanvas=document.getElementById('scratchLayer');
 const revealButton=document.getElementById('scratchReveal');
-if(revealButton)revealButton.addEventListener('click',()=>{const layer=document.getElementById('scratchLayer');if(layer){layer.style.transition='opacity .65s';layer.style.opacity='0';setTimeout(()=>layer.remove(),700)}revealButton.textContent='♡  20TH FEBRUARY 2027  ♡';});
+if(scratchCard&&scratchCanvas){
+ const ctx=scratchCanvas.getContext('2d');let drawing=false,erased=0;
+ const paintCover=()=>{
+  const rect=scratchCard.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  scratchCanvas.width=Math.max(1,Math.round(rect.width*dpr));scratchCanvas.height=Math.max(1,Math.round(rect.height*dpr));
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  const g=ctx.createLinearGradient(0,0,rect.width,rect.height);g.addColorStop(0,'#9d7650');g.addColorStop(.5,'#c5a879');g.addColorStop(1,'#806746');
+  ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
+  ctx.strokeStyle='rgba(255,246,220,.45)';ctx.lineWidth=1;
+  for(let x=-rect.height;x<rect.width;x+=18){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+rect.height,rect.height);ctx.stroke()}
+  ctx.fillStyle='#fff1d4';ctx.font='10px DM Sans, sans-serif';ctx.textAlign='center';ctx.letterSpacing='2px';ctx.fillText('A LITTLE SURPRISE',rect.width/2,rect.height/2-10);ctx.font='9px DM Sans, sans-serif';ctx.fillText('SCRATCH TO REVEAL',rect.width/2,rect.height/2+15);
+ };
+ paintCover();window.addEventListener('resize',paintCover);
+ const scratch=(e)=>{if(!drawing)return;const r=scratchCanvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill();erased++;if(erased>35)revealDate()};
+ const revealDate=()=>{scratchCard.classList.add('is-revealed');};
+ scratchCanvas.addEventListener('pointerdown',e=>{drawing=true;scratchCanvas.setPointerCapture(e.pointerId);scratch(e)});
+ scratchCanvas.addEventListener('pointermove',scratch);
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>scratchCanvas.addEventListener(ev,()=>drawing=false));
+ if(revealButton)revealButton.addEventListener('click',revealDate);
+}
 const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
