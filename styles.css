@@ -2913,3 +2913,18 @@ footer>p,.back-top{color:#e7d5b6!important}
 .rsvp-form .rsvp-phone-separator{
   color:#9a7a4e!important;
 }
+
+
+/* Give the Sangeet and Haldi artwork a more natural, uncropped fit */
+.events .function-card.sangeet-card .function-card-art img,
+.events .function-card.haldi-card .function-card-art img{
+  object-fit:contain!important;
+  object-position:center!important;
+  padding:3px!important;
+  background:#f4ead7!important;
+}
+/* Keep the first two illustrations visually balanced within the shared frame */
+.events .function-card.sangeet-card .function-card-art,
+.events .function-card.haldi-card .function-card-art{
+  background:linear-gradient(145deg,#f8f0df,#eee2c9)!important;
+}
