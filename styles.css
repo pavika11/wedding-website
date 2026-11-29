@@ -372,3 +372,74 @@ body{background:#f4efe3;color:#293b2e}
   .venue-card>p:nth-of-type(2){font-size:11px;letter-spacing:.055em}
   .venue-card>p:nth-of-type(3){font-size:19px}
 }
+
+
+/* Opening artwork: preserve the GIF's natural proportions instead of forcing it into a tall box */
+.opening-film{
+  gap:0;
+  padding-top:clamp(92px,11vh,124px);
+  padding-bottom:88px;
+}
+.opening-film-art{
+  box-sizing:border-box;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:fit-content;
+  max-width:min(100%,1120px);
+  padding:clamp(12px,1.7vw,22px);
+  margin:0 auto;
+  background:
+    linear-gradient(135deg,rgba(255,255,255,.72),rgba(246,235,211,.94)),
+    #faf5e9;
+  border:1px solid #b99a6a;
+  outline:1px solid rgba(157,119,66,.5);
+  outline-offset:5px;
+  box-shadow:0 22px 55px rgba(65,52,34,.2), inset 0 0 0 5px rgba(255,255,255,.55);
+}
+.opening-film-art:before{
+  inset:7px;
+  border:1px solid rgba(160,125,75,.48);
+}
+.opening-film-art img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:100%;
+  max-height:min(61svh,690px);
+  object-fit:contain;
+  object-position:center;
+  background:transparent;
+}
+.opening-film-caption{
+  padding-top:clamp(22px,3vh,34px);
+}
+.opening-film-caption>span{
+  letter-spacing:.3em;
+}
+.opening-film-caption>b{
+  font-size:clamp(38px,5vw,64px);
+}
+@media(max-width:760px){
+  .opening-film{
+    min-height:100svh;
+    padding:86px 24px 76px;
+    justify-content:center;
+  }
+  .opening-film-art{
+    width:fit-content;
+    max-width:100%;
+    padding:10px;
+    outline-offset:3px;
+  }
+  .opening-film-art img{
+    width:auto;
+    height:auto;
+    max-width:100%;
+    max-height:49svh;
+    object-fit:contain;
+  }
+  .opening-film-caption{padding-top:22px;gap:9px}
+  .opening-film-caption>b{font-size:clamp(36px,10vw,46px)}
+  .opening-film-caption p{max-width:330px;line-height:1.45}
+}
