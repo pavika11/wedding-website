@@ -1185,3 +1185,57 @@ footer{background:#102f24;border-top:6px double #bd9254}
   .function-time{font-size:26px}
   .function-time em{font-size:18px}
 }
+
+
+/* Final event-card sizing: show the complete artwork without cropping */
+.function-card-art.miniature-art{
+  display:block !important;
+  width:100%;
+  height:auto !important;
+  aspect-ratio:4 / 3;
+  padding:10px !important;
+  box-sizing:border-box;
+  overflow:hidden;
+  background:#ead9b8;
+  border-bottom:3px double #b88a4b;
+}
+.function-card-art.miniature-art img{
+  display:block;
+  width:100% !important;
+  height:100% !important;
+  max-width:none;
+  max-height:none;
+  object-fit:contain !important;
+  object-position:center center !important;
+  margin:0;
+  transform:none !important;
+}
+.function-card:hover .function-card-art.miniature-art img{transform:scale(1.015) !important}
+.function-card-art.miniature-art:before{
+  content:"";
+  position:absolute;
+  inset:7px;
+  width:auto;height:auto;
+  border:1px solid rgba(164,103,57,.48);
+  outline:1px solid rgba(255,239,202,.7);
+  outline-offset:-4px;
+  border-radius:0;
+  z-index:2;
+  pointer-events:none;
+}
+.function-card-art.miniature-art:after{content:none !important}
+.function-card .timeline-date{
+  display:block;
+  margin:0 0 10px;
+  padding:0;
+  font-family:var(--serif);
+  font-size:16px !important;
+  line-height:1.2;
+  font-weight:700;
+  letter-spacing:.12em;
+  color:#8d403b;
+}
+@media(max-width:760px){
+  .function-card-art.miniature-art{aspect-ratio:4 / 3;height:auto !important;padding:8px !important}
+  .function-card .timeline-date{font-size:15px !important}
+}
