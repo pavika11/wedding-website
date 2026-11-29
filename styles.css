@@ -1801,3 +1801,7 @@ footer>p,.back-top{color:#d8b9a5}
 *, *::before, *::after {
   font-style: normal !important;
 }
+
+
+/* Falling petal animation removed */
+.petal-field{display:none!important}
