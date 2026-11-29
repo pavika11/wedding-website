@@ -66,15 +66,35 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// Keep the video visual-only; the wedding song plays separately as background audio.
+// Keep the opening video muted; start the separate wedding song as soon as YouTube is ready.
 const music=document.getElementById('musicFrame');
+let weddingMusicPlayer=null;
 const startWeddingMusic=()=>{
-  if(!music||!music.contentWindow)return;
-  music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
+  if(weddingMusicPlayer&&typeof weddingMusicPlayer.playVideo==='function'){
+    weddingMusicPlayer.playVideo();
+  }else if(music&&music.contentWindow){
+    music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
+  }
 };
 if(music){
-  music.addEventListener('load',startWeddingMusic);
-  startWeddingMusic();
+  // The YouTube Player API's onReady callback is more reliable than sending
+  // playVideo before the embedded player has finished initializing.
+  window.onYouTubeIframeAPIReady=()=>{
+    weddingMusicPlayer=new YT.Player('musicFrame',{
+      events:{
+        onReady:()=>startWeddingMusic(),
+        onStateChange:event=>{
+          if(event.data===YT.PlayerState.UNSTARTED)startWeddingMusic();
+        }
+      }
+    });
+  };
+  const youtubeApi=document.createElement('script');
+  youtubeApi.src='https://www.youtube.com/iframe_api';
+  youtubeApi.async=true;
+  document.head.appendChild(youtubeApi);
+
+  // Retry on the visitor's first interaction in case the browser blocks audible autoplay.
   ['pointerdown','keydown','touchstart'].forEach(eventName=>{
     document.addEventListener(eventName,startWeddingMusic,{once:true,passive:true});
   });
