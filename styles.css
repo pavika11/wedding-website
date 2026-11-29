@@ -2580,3 +2580,17 @@ footer>p,.back-top{color:#e7d5b6!important}
  #home .hero-family small{font-size:11px!important}
  #home .hero-quote{font-size:16px!important}
 }
+
+
+/* Remove the leftover green decorative accent from the first-page frame */
+.opening-film:after{
+ display:none!important;
+ content:none!important;
+ background:none!important;
+}
+.opening-film:before{
+ background:none!important;
+ border-color:#b78a43!important;
+ outline:none!important;
+ box-shadow:none!important;
+}
