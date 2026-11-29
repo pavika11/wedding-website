@@ -2177,3 +2177,67 @@ footer>p,.back-top{color:#e6d9bd!important}
     max-height:230px!important;
   }
 }
+
+
+/* Regal Indian wedding finish: silk curtains and fine antique-gold frames */
+:root{
+  --antique-gold:#c49a52;
+  --gold-light:#e7ca8e;
+  --deep-maroon:#641f2b;
+  --silk-shadow:#3c1822;
+}
+.wedding-curtains{
+  position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden;
+  display:flex;justify-content:space-between;
+}
+.curtain-panel{
+  position:absolute;top:0;bottom:0;width:23%;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(238,194,121,.18),transparent 48%),
+    repeating-linear-gradient(90deg,rgba(255,226,169,.07) 0 2px,transparent 2px 13px),
+    linear-gradient(100deg,#3d1720 0%,#762c37 24%,#8a3940 52%,#571e2b 100%);
+  box-shadow:inset 0 0 30px rgba(24,9,13,.35),inset 0 0 0 2px rgba(211,171,98,.8),inset 0 0 0 7px rgba(211,171,98,.14);
+  transition:transform .12s linear;
+}
+.curtain-panel:before,.curtain-panel:after{
+  content:"";position:absolute;top:0;bottom:0;width:2px;
+  background:linear-gradient(transparent,var(--gold-light) 18%,#a97836 50%,var(--gold-light) 82%,transparent);
+}
+.curtain-panel:before{left:12px}.curtain-panel:after{right:12px}
+.curtain-left{left:0;border-right:3px double var(--gold-light);transform:translateX(0)}
+.curtain-right{right:0;border-left:3px double var(--gold-light);transform:translateX(0)}
+.curtain-tie{
+  position:absolute;top:48%;width:27px;height:68px;border:2px solid var(--gold-light);
+  border-radius:50%;opacity:.9;filter:drop-shadow(0 2px 4px rgba(0,0,0,.3));
+}
+.curtain-tie:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#f1d59b;font-size:17px}
+.curtain-tie-left{left:calc(23% - 14px)}.curtain-tie-right{right:calc(23% - 14px)}
+.hero-content{z-index:4}
+.hero .hero-index{z-index:4}
+.hero:after{
+  content:"";position:absolute;inset:13px;z-index:2;pointer-events:none;
+  border:1px solid rgba(231,202,142,.62);
+  box-shadow:inset 0 0 0 5px rgba(231,202,142,.08);
+}
+.events,.rsvp,.family,.storybook{box-shadow:inset 0 0 0 1px rgba(174,127,58,.35),inset 0 0 0 7px rgba(196,154,82,.08)}
+.events .function-card,.venue-card,.family-card{
+  border:1px solid rgba(174,127,58,.62);
+  outline:1px solid rgba(231,202,142,.45);
+  outline-offset:-6px;
+}
+.function-card{background-color:rgba(255,249,235,.46)}
+.section-mark{border-bottom:1px solid rgba(174,127,58,.55)}
+.section-heading:after,.venues-heading:after,.timeline-head:after{
+  content:"✦　❧　✦";display:block;color:#b68a4c;letter-spacing:.28em;margin:22px auto 0;font-size:17px;
+}
+.venue-card{background:#f8f0df;box-shadow:0 12px 30px rgba(65,43,22,.09)}
+.venue-card h3{color:#57372a}
+.venue-card a{color:#94652f;border-bottom:1px solid #c49a52}
+.rsvp-form{border:1px solid rgba(174,127,58,.58);outline:1px solid rgba(231,202,142,.45);outline-offset:-6px;padding:28px}
+@media(max-width:760px){
+ .curtain-panel{width:18%}
+ .curtain-tie-left{left:calc(18% - 14px)}.curtain-tie-right{right:calc(18% - 14px)}
+ .hero:after{inset:8px}
+ .rsvp-form{padding:20px}
+}
+@media(prefers-reduced-motion:reduce){.curtain-panel{transition:none}}
