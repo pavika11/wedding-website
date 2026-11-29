@@ -2105,3 +2105,38 @@ footer>p,.back-top{color:#e6d9bd!important}
   object-position:center center!important;
   transform:none!important;
 }
+
+
+/* Final correction: make wedding artwork fill the card's full image slot */
+.wedding-card{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  overflow:hidden!important;
+}
+.wedding-card > .function-card-art.miniature-art{
+  flex:0 0 auto!important;
+  display:block!important;
+  width:100%!important;
+  height:clamp(220px,24vw,300px)!important;
+  aspect-ratio:auto!important;
+  padding:0!important;
+  margin:0!important;
+  align-self:stretch!important;
+  overflow:hidden!important;
+  border-radius:0!important;
+  box-sizing:border-box!important;
+}
+.wedding-card > .function-card-art.miniature-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center 50%!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+}
+@media(max-width:760px){
+  .wedding-card > .function-card-art.miniature-art{height:230px!important}
+}
