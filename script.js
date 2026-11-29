@@ -66,63 +66,68 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
 
 
-// The first page begins behind closed curtains. One click opens them and starts playback.
-const music=document.getElementById('musicFrame');
-const openingVideo=document.querySelector('.opening-film-video');
-const revealButton=document.querySelector('.curtain-reveal-button');
-let weddingMusicPlayer=null;
-let revealStarted=false;
+// Opening reveal: click the invitation label to open the curtains and start the film.
+(() => {
+  const section = document.getElementById('opening');
+  const curtains = section?.querySelector('.wedding-curtains');
+  const button = section?.querySelector('.curtain-reveal-button');
+  const video = section?.querySelector('.opening-film-video');
+  const musicFrame = document.getElementById('musicFrame');
+  let opened = false;
+  let player = null;
 
-const playOpeningVideo=()=>{
-  if(!openingVideo)return;
-  openingVideo.muted=true;
-  openingVideo.volume=0;
-  const result=openingVideo.play();
-  if(result&&typeof result.catch==='function')result.catch(()=>{});
-};
-const startWeddingMusic=()=>{
-  if(weddingMusicPlayer&&typeof weddingMusicPlayer.playVideo==='function'){
-    weddingMusicPlayer.seekTo(5,true);
-    weddingMusicPlayer.playVideo();
-  }else if(music&&music.contentWindow){
-    music.contentWindow.postMessage(JSON.stringify({event:'command',func:'seekTo',args:[5,true]}),'*');
-    music.contentWindow.postMessage(JSON.stringify({event:'command',func:'playVideo',args:[]}), '*');
-  }
-};
-if(music){
-  window.onYouTubeIframeAPIReady=()=>{
-    weddingMusicPlayer=new YT.Player('musicFrame',{events:{onReady:()=>{}}});
-    if(revealStarted)startWeddingMusic();
-  };
-  const youtubeApi=document.createElement('script');
-  youtubeApi.src='https://www.youtube.com/iframe_api';
-  youtubeApi.async=true;
-  document.head.appendChild(youtubeApi);
-}
-if(openingVideo){
-  openingVideo.pause();
-  openingVideo.muted=true;
-  openingVideo.volume=0;
-  openingVideo.addEventListener('loadedmetadata',()=>{
-    try{openingVideo.currentTime=5;}catch(error){}
-  },{once:true});
-}
-if(revealButton){
-  revealButton.addEventListener('click',()=>{
-    if(revealStarted)return;
-    revealStarted=true;
-    document.querySelector('.wedding-curtains')?.classList.add('curtains-open');
-    revealButton.classList.add('is-hidden');
-    if(openingVideo){
-      const startVideo=()=>{
-        try{openingVideo.currentTime=5;}catch(error){}
-        playOpeningVideo();
-      };
-      if(openingVideo.readyState>=1)startVideo();
-      else openingVideo.addEventListener('loadedmetadata',startVideo,{once:true});
+  const startMusic = () => {
+    if (player && typeof player.playVideo === 'function') {
+      player.seekTo(5, true);
+      player.playVideo();
+    } else if (musicFrame?.contentWindow) {
+      musicFrame.contentWindow.postMessage(JSON.stringify({
+        event: 'command', func: 'seekTo', args: [5, true]
+      }), '*');
+      musicFrame.contentWindow.postMessage(JSON.stringify({
+        event: 'command', func: 'playVideo', args: []
+      }), '*');
     }
-    startWeddingMusic();
-  });
-}
+  };
 
-// Curtains are now part of the opening film and are opened by the reveal button.
+  if (musicFrame && window.YT?.Player) {
+    player = new YT.Player('musicFrame');
+  } else if (musicFrame) {
+    window.onYouTubeIframeAPIReady = () => {
+      player = new YT.Player('musicFrame');
+      if (opened) startMusic();
+    };
+    const api = document.createElement('script');
+    api.src = 'https://www.youtube.com/iframe_api';
+    api.async = true;
+    document.head.appendChild(api);
+  }
+
+  const openInvitation = () => {
+    if (opened) return;
+    opened = true;
+    curtains?.classList.add('curtains-open');
+    section?.classList.add('invitation-opened');
+    button?.setAttribute('aria-label', 'Invitation opened');
+    button?.classList.add('is-hidden');
+    if (video) {
+      video.muted = true;
+      video.volume = 0;
+      const play = () => {
+        try { video.currentTime = 5; } catch (e) {}
+        const result = video.play();
+        if (result?.catch) result.catch(() => {});
+      };
+      if (video.readyState >= 1) play();
+      else video.addEventListener('loadedmetadata', play, { once: true });
+    }
+    startMusic();
+  };
+
+  if (button) {
+    button.addEventListener('click', openInvitation);
+    button.addEventListener('pointerup', (event) => {
+      if (event.pointerType === 'touch') openInvitation();
+    });
+  }
+})();
