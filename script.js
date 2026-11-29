@@ -103,19 +103,20 @@ if(openingVideo){
 }
 
 
-// The two full-width velvet panels meet in the centre, then slide to the edges as the invitation scrolls into view.
-const curtainHero=document.querySelector('.hero');
-const curtainLeft=document.querySelector('.curtain-left');
-const curtainRight=document.querySelector('.curtain-right');
-const curtainTies=document.querySelectorAll('.curtain-tie');
-function moveWeddingCurtains(){
- if(!curtainHero||!curtainLeft||!curtainRight)return;
- const heroTop=curtainHero.getBoundingClientRect().top+window.scrollY;
- const progress=Math.max(0,Math.min(1,(window.scrollY-heroTop)/(curtainHero.offsetHeight*.68)));
- curtainLeft.style.transform='translateX(-'+(progress*100)+'%)';
- curtainRight.style.transform='translateX('+(progress*100)+'%)';
- curtainTies.forEach(tie=>{tie.style.opacity=String(Math.max(0,1-progress*2))});
+// Open the full-width curtains immediately when the invitation (page two) enters the viewport.
+const invitationPage=document.querySelector('#home');
+const weddingCurtains=document.querySelector('.wedding-curtains');
+if(invitationPage&&weddingCurtains){
+ const openCurtains=()=>weddingCurtains.classList.add('curtains-open');
+ if('IntersectionObserver' in window){
+  const curtainObserver=new IntersectionObserver(entries=>{
+   if(entries.some(entry=>entry.isIntersecting)){
+    openCurtains();
+    curtainObserver.disconnect();
+   }
+  },{threshold:0.12});
+  curtainObserver.observe(invitationPage);
+ }else{
+  openCurtains();
+ }
 }
-window.addEventListener('scroll',moveWeddingCurtains,{passive:true});
-window.addEventListener('resize',moveWeddingCurtains);
-moveWeddingCurtains();
