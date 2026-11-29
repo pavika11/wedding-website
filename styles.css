@@ -1936,3 +1936,143 @@ footer>p,.back-top{color:#e6d9bd!important}
   .topbar{background:rgba(249,246,236,.9)!important}
   .nav{background:#f8f3e7!important}
 }
+
+
+
+/* Full-site miniature-painting wedding invitation treatment */
+:root{
+  --ink:#574333;--paper:#f8f5eb;--cream:#fffaf0;--gold:#c99a32;
+  --rose:#d47791;--leaf:#718b5c;--line:rgba(174,128,45,.34);
+}
+html{background:#f8f5eb}
+body{
+  background-color:#f8f5eb!important;
+  background-image:
+    radial-gradient(ellipse at 12% 18%,rgba(220,153,166,.10),transparent 24%),
+    radial-gradient(ellipse at 88% 75%,rgba(129,157,105,.10),transparent 26%),
+    repeating-linear-gradient(0deg,rgba(154,126,83,.018) 0 1px,transparent 1px 5px)!important;
+  color:#574333!important;
+}
+.grain{opacity:.025!important}
+
+/* Main invitation page: open parchment centre, gold arch and floral garlands */
+#home.hero{
+  min-height:850px!important;
+  height:100svh!important;
+  max-height:1120px!important;
+  overflow:hidden;
+  color:#574333!important;
+  background:#f7f5ec!important;
+}
+#home .hero-image{
+  background:
+    radial-gradient(ellipse at 50% 48%,rgba(255,255,255,.98) 0 34%,rgba(250,247,237,.92) 65%,rgba(238,239,220,.72) 100%),
+    linear-gradient(180deg,#f8f5eb 0%,#f8f5eb 72%,#dce8d1 100%)!important;
+  transform:none!important;
+  filter:none!important;
+}
+#home .hero-shade{
+  background:linear-gradient(180deg,rgba(255,252,242,.06),rgba(255,252,242,.12) 68%,rgba(208,224,190,.18))!important;
+}
+/* Layered arch frame */
+#home:before{
+  content:"";
+  position:absolute;inset:18px;
+  z-index:2;pointer-events:none;
+  border:2px solid rgba(201,154,50,.88);
+  border-radius:48% 48% 8px 8px / 15% 15% 8px 8px;
+  box-shadow:inset 0 0 0 5px rgba(255,250,235,.72),inset 0 0 0 6px rgba(201,154,50,.34);
+}
+#home:after{
+  content:"✿  ❀  ✿  ❀  ✿";
+  position:absolute;z-index:3;top:34px;left:50%;
+  transform:translateX(-50%);
+  white-space:nowrap;pointer-events:none;
+  color:#d47791;font-size:clamp(22px,3vw,36px);letter-spacing:13px;
+  text-shadow:0 1px 0 #fff5e9;
+}
+#home .hero-content{z-index:4;padding-top:130px}
+#home .hero-family{
+  background:rgba(255,251,241,.82)!important;
+  border:1px solid rgba(201,154,50,.66)!important;
+  outline:1px solid rgba(201,154,50,.3)!important;
+  outline-offset:6px;
+  box-shadow:0 12px 40px rgba(105,82,43,.07)!important;
+  backdrop-filter:blur(2px);
+}
+#home .hero-family strong,#home .hero-quote{color:#574333!important}
+#home .hero-family span{color:#a47b31!important}
+#home .hero-family small{color:#786957!important}
+#home .hero-quote{color:#725b46!important;text-shadow:none!important}
+#home .hero-index{color:#9b783b!important}
+#home .scroll-cue{color:#8b6a37!important}
+#home .scroll-cue i{background:#c99a32!important}
+
+/* Floral accents and invitation-paper surfaces across every section */
+.topbar{
+  background:rgba(250,247,237,.92)!important;
+  border-bottom:1px solid rgba(201,154,50,.35)!important;
+  color:#72552d!important;
+}
+.nav a,.sound-toggle{color:#654a2e!important}
+.monogram span,.sound-icon{color:#c99a32!important}
+.nav.open{background:#faf6e9!important}
+.intro,.events,.rsvp{background:rgba(250,247,237,.92)!important}
+.section-mark,.eyebrow{color:#a77a2d!important}
+.intro-title h2,.section-heading h2,.family-title,.rsvp h2,
+.event-main h3,.function-card h3,.venue-card h3{color:#594331!important}
+.intro-title h2 em,.section-heading h2 em,.family-title em,.rsvp h2 em{color:#bf7186!important}
+.function-card,.venue-card,.rsvp-form{
+  background:rgba(255,252,244,.96)!important;
+  border:1px solid rgba(194,148,56,.52)!important;
+  box-shadow:0 12px 34px rgba(88,66,35,.07)!important;
+  border-radius:4px!important;
+}
+.function-card:before,.venue-card:before{
+  content:"✿";display:block;position:absolute;right:18px;top:12px;
+  color:#d47791;font-size:19px;opacity:.82;
+}
+.function-card,.venue-card{position:relative}
+.function-card .timeline-date,.function-card .function-attire,
+.event-number,.event-symbol,.venue-pin,.venue-card a{color:#b88931!important}
+.function-card .function-rule{color:#ce8194!important}
+.event-card{border-color:rgba(183,139,55,.34)!important}
+.event-desc,.function-place,.venue-note p:last-child,.venue-card p{color:#786957!important}
+.family{background:linear-gradient(180deg,#e8eedf,#f4f0df)!important;position:relative}
+.family:before{
+  content:"❀   ✿   ❀";
+  position:absolute;top:20px;left:50%;transform:translateX(-50%);
+  color:#c9788e;font-size:24px;letter-spacing:12px;white-space:nowrap;
+}
+.family-card{background:#fffaf0!important;border:1px solid rgba(194,148,56,.55)!important}
+.family-flower,.family-and{color:#c9788e!important}
+.family-line{background:#c99a32!important}
+.countdown-band{
+  background:linear-gradient(135deg,#627a55,#405d43)!important;
+  border-color:#c99a32!important;
+}
+.countdown-band .eyebrow,.countdown-note{color:#f7e8c7!important}
+.countdown span,.countdown>b{color:#f2c6a9!important}
+.closing{
+  background:
+    radial-gradient(ellipse at 16% 12%,rgba(225,174,177,.3),transparent 27%),
+    radial-gradient(ellipse at 85% 82%,rgba(214,191,119,.22),transparent 30%),
+    linear-gradient(135deg,#627a55,#405d43)!important;
+}
+.closing-bg{background:none!important}
+.closing h2,.closing-content>p:not(.eyebrow){color:#fff8e9!important}
+.closing h2 em,.closing .eyebrow{color:#f1d28c!important}
+.outline-button{border-color:#e6ca86!important;color:#fff8e9!important}
+.whatsapp-button{background:#627a55!important;border-color:#627a55!important}
+footer{background:#405d43!important}
+.footer-monogram,.footer-names{color:#fff8e9!important}
+.footer-monogram i,.footer-names span{color:#e9c77b!important}
+footer>p,.back-top{color:#e6d9bd!important}
+@media(max-width:760px){
+  #home.hero{min-height:760px!important}
+  #home:before{inset:10px;border-radius:44% 44% 7px 7px / 10% 10% 7px 7px}
+  #home:after{top:24px;letter-spacing:6px;font-size:22px}
+  #home .hero-content{padding-top:115px}
+  .topbar{background:rgba(250,247,237,.96)!important}
+  .nav{background:#faf6e9!important}
+}
