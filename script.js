@@ -41,7 +41,7 @@ document.querySelectorAll('.photo-page').forEach((el,i)=>{el.style.transitionDel
 
 const scratchCard=document.getElementById('scratchCard');
 const scratchCanvas=document.getElementById('scratchLayer');
-const revealButton=document.getElementById('scratchReveal');
+const scratchRevealButton=document.getElementById('scratchReveal');
 if(scratchCard&&scratchCanvas){
  const ctx=scratchCanvas.getContext('2d');let drawing=false,erased=0;
  const paintCover=()=>{
@@ -60,7 +60,7 @@ if(scratchCard&&scratchCanvas){
  scratchCanvas.addEventListener('pointerdown',e=>{drawing=true;scratchCanvas.setPointerCapture(e.pointerId);scratch(e)});
  scratchCanvas.addEventListener('pointermove',scratch);
  ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>scratchCanvas.addEventListener(ev,()=>drawing=false));
- if(revealButton)revealButton.addEventListener('click',revealDate);
+ if(scratchRevealButton)scratchRevealButton.addEventListener('click',revealDate);
 }
 const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
