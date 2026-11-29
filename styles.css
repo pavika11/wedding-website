@@ -219,3 +219,12 @@ body{background:#f4efe3;color:#293b2e}
 .rsvp-form{display:grid;gap:16px}.rsvp-form>label{display:grid;gap:7px;font-size:8px;letter-spacing:.16em;color:#8c704c}.rsvp-form input:not([type=radio]),.rsvp-form select,.rsvp-form textarea{width:100%;padding:12px 13px;border:1px solid #d4c4a8;background:#fbf7ed;color:#344a38;font:15px var(--serif);letter-spacing:0;border-radius:0}.rsvp-form fieldset{border:1px solid #d4c4a8;padding:13px;display:flex;gap:18px;flex-wrap:wrap}.rsvp-form legend{font-size:8px;letter-spacing:.16em;color:#8c704c;padding:0 6px}.rsvp-form fieldset label{font-size:8px;letter-spacing:.1em;color:#6d694f}.rsvp-form .whatsapp-button{border:0;cursor:pointer;justify-content:center}
 .scratch-instruction{position:absolute;inset:0;width:100%;border:0;background:transparent;color:#fff1d4;font-size:9px;letter-spacing:.18em;cursor:pointer;text-shadow:0 1px 4px #54452e}.scratch-under strong{font-size:48px}
 @media(max-width:760px){.hero-family{gap:10px;flex-direction:column}.hero-family>b{line-height:1}.hero-family small{font-size:12px}.timeline-item{grid-template-columns:1fr;gap:8px;padding:23px 12px}.venue-cards{grid-template-columns:1fr}.venue-card{min-height:0}.timeline-head h2,.venues-heading h2{font-size:40px}.event-countdown{padding:20px 8px}.rsvp-form fieldset{display:grid;gap:12px}}
+
+.scratch-card{isolation:isolate;cursor:crosshair}
+.scratch-layer{z-index:2;display:block;touch-action:none}
+.scratch-instruction{z-index:3;pointer-events:none;display:grid;place-items:center}
+.scratch-card.is-revealed .scratch-layer{opacity:0;pointer-events:none;transition:opacity .8s ease}
+.scratch-card.is-revealed .scratch-instruction{opacity:0;transition:opacity .35s ease}
+.scratch-card.is-revealed .scratch-under{animation:date-unveil .8s ease both}
+@keyframes date-unveil{from{transform:scale(.94);filter:blur(5px);opacity:.45}to{transform:scale(1);filter:blur(0);opacity:1}}
+.scratch-kicker{color:#8c6946}
