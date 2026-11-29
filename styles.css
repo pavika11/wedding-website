@@ -246,3 +246,34 @@ body{background:#f4efe3;color:#293b2e}
 .watercolour-feature figcaption{padding:16px 8px 18px;font-size:8px;letter-spacing:.22em;color:#8e704b}
 @media(max-width:760px){.watercolour-feature{margin:34px auto 42px;padding:9px 9px 0}.watercolour-feature figcaption{font-size:7px;letter-spacing:.15em;padding:12px 5px 14px}}
 @keyframes watercolour-arrive{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}\n@media(prefers-reduced-motion:reduce){.watercolour-feature{animation:none;opacity:1;transform:none}}
+
+
+/* Illustrated function invitation cards */
+.function-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1120px;margin:34px auto 0;align-items:stretch}
+.function-card{position:relative;display:flex;flex-direction:column;min-height:470px;overflow:hidden;padding:0;background:#f8f1df;border:1px solid #cdb78e;box-shadow:0 15px 35px rgba(61,49,31,.09);transition:transform .45s ease,box-shadow .45s ease}
+.function-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(151,116,68,.42);pointer-events:none;z-index:1}
+.function-card:hover{transform:translateY(-8px);box-shadow:0 24px 48px rgba(61,49,31,.16)}
+.function-card-art{height:142px;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 115%,rgba(248,224,157,.55),transparent 58%),linear-gradient(135deg,#e9dfc5,#f5ead2)}
+.function-card-art:before,.function-card-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid rgba(127,105,64,.25);border-radius:50%;transform:scaleX(1.45)}
+.function-card-art:after{width:130px;height:130px}
+.function-card-art span{font:64px/1 var(--serif);color:#8d7047;z-index:1}
+.function-card-art i,.function-card-art b{position:absolute;font:34px var(--serif);font-style:normal;color:#a56c53}
+.function-card-art i{left:18%;top:22%}.function-card-art b{right:18%;bottom:12%;color:#71805c}
+.sangeet-card .function-card-art{background:radial-gradient(ellipse at 50% 115%,#e9c58d,transparent 60%),linear-gradient(135deg,#e9dfc5,#f5ead2)}
+.haldi-card .function-card-art{background:radial-gradient(ellipse at 50% 115%,#efd18a,transparent 60%),linear-gradient(135deg,#f2e4b7,#f8f0d9)}
+.wedding-card .function-card-art{background:radial-gradient(ellipse at 50% 115%,#d8c4a0,transparent 60%),linear-gradient(135deg,#e8d7c6,#f5eadd)}
+.function-card-body{position:relative;z-index:2;display:flex;flex:1;flex-direction:column;align-items:center;text-align:center;padding:25px 22px 27px}
+.function-card .timeline-date{font-size:8px;letter-spacing:.2em;color:#98764e}
+.function-overline{margin:14px 0 4px;font-size:7px;letter-spacing:.16em;color:#9b7854}
+.function-card h3{margin:4px 0 0;font:500 clamp(32px,3vw,43px)/1.05 var(--serif);color:#354d39}
+.function-card h3 em{font-weight:400;color:#95694f}
+.function-rule{margin:13px 0 8px;color:#b18d5d;font-size:10px;letter-spacing:.18em}
+.function-time{margin:0;color:#5e684d;font:500 21px var(--serif)}
+.function-time em{font-size:15px;font-weight:400;color:#8a795f}
+.function-place{margin:13px 0 19px;color:#796c55;font:16px/1.45 var(--serif)}
+.function-attire{margin-top:auto;padding:9px 13px;border-top:1px solid #d9c9a8;border-bottom:1px solid #d9c9a8;font-size:7px;letter-spacing:.15em;color:#a07850}
+.function-attire b{margin-left:7px;color:#52664b;font-weight:500}
+.function-number{position:absolute;right:20px;top:112px;z-index:2;color:rgba(93,75,48,.55);font:italic 17px var(--serif)}
+@media(max-width:900px){.function-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.function-card:last-child{grid-column:1/-1;max-width:calc(50% - 11px);width:100%;justify-self:center}}
+@media(max-width:600px){.function-cards{grid-template-columns:1fr;gap:18px}.function-card,.function-card:last-child{grid-column:auto;max-width:none;min-height:430px}.function-card-art{height:125px}.function-card-body{padding:23px 20px 25px}}
+@media(prefers-reduced-motion:reduce){.function-card{transition:none}.function-card:hover{transform:none}}
