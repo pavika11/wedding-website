@@ -35,11 +35,8 @@ document.querySelectorAll('.event-card,.memory-card,.storybook-art,.family-card,
 });
 
 
-/* Scroll-scrubbed miniature-garden reveal */
-const gateway=document.querySelector('.forest-gateway');let forestFrame=false;
-function updateForest(){if(!gateway)return;const r=gateway.getBoundingClientRect(),travel=Math.max(1,gateway.offsetHeight-innerHeight),p=Math.min(1,Math.max(0,-r.top/travel));gateway.style.setProperty('--forest-open',p.toFixed(3));forestFrame=false}
-window.addEventListener('scroll',()=>{if(!forestFrame){requestAnimationFrame(updateForest);forestFrame=true}},{passive:true});window.addEventListener('resize',updateForest);updateForest();
 
-/* Event invitations rise into view as a set, with no awkward accordion controls. */
-const eventObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('event-in-view');eventObserver.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.event-card').forEach((el,i)=>{el.style.transitionDelay=(i*120)+'ms';eventObserver.observe(el)});
+
+document.querySelectorAll('.photo-page img').forEach(img=>img.addEventListener('error',()=>img.closest('.photo-page')?.classList.add('missing'),{once:true}));
+const photoObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('seen');photoObserver.unobserve(entry.target)}}),{threshold:.14});
+document.querySelectorAll('.photo-page').forEach((el,i)=>{el.style.transitionDelay=(i%3)*130+'ms';photoObserver.observe(el)});
