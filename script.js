@@ -66,3 +66,20 @@ if(scratchCard&&scratchCanvas){
 }
 const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',e=>{e.preventDefault();const f=new FormData(rsvpForm);const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));window.open('https://wa.me/919118011960?text='+encodeURIComponent(msg),'_blank','noopener');});
+
+
+// Play only the opening one-second excerpt, then hold on its final frame.
+const openingVideo=document.querySelector('.opening-film-video');
+if(openingVideo){
+  openingVideo.addEventListener('loadedmetadata',()=>{
+    openingVideo.currentTime=0;
+    const startPlayback=openingVideo.play();
+    if(startPlayback&&typeof startPlayback.catch==='function')startPlayback.catch(()=>{});
+  },{once:true});
+  openingVideo.addEventListener('timeupdate',()=>{
+    if(openingVideo.currentTime>=1){
+      openingVideo.pause();
+      openingVideo.currentTime=1;
+    }
+  });
+}
