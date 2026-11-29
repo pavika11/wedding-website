@@ -443,3 +443,113 @@ body{background:#f4efe3;color:#293b2e}
   .opening-film-caption>b{font-size:clamp(36px,10vw,46px)}
   .opening-film-caption p{max-width:330px;line-height:1.45}
 }
+
+
+/* Royal Mughal palette: peacock teal, midnight indigo, ivory and antique gold */
+:root{
+  --ink:#24263a;
+  --paper:#f2ecdf;
+  --cream:#faf5e9;
+  --gold:#c6a15b;
+  --muted:#81745f;
+  --line:rgba(65,54,76,.22);
+}
+body{background:#f2ecdf;color:#29283a}
+.opening-film{background:linear-gradient(135deg,#f5efdf 0%,#e9dfca 52%,#f4ead8 100%);color:#203b48}
+.opening-film:before{inset:13px;border:1px solid #b58b49;outline:1px solid rgba(181,139,73,.45);outline-offset:5px}
+.opening-film:after{
+  inset:0;
+  background:
+    radial-gradient(ellipse at 0 0,rgba(25,66,76,.13),transparent 27%),
+    radial-gradient(ellipse at 100% 100%,rgba(117,47,65,.12),transparent 28%);
+}
+.opening-film-art{
+  width:min(100%,1360px);
+  max-width:calc(100vw - 100px);
+  padding:clamp(16px,2vw,28px);
+  border:1px solid #b58b49;
+  outline:1px solid rgba(181,139,73,.65);
+  outline-offset:5px;
+  background:linear-gradient(145deg,#fffaf0,#eee2c9);
+  box-shadow:0 28px 70px rgba(35,39,56,.22),inset 0 0 0 7px rgba(255,255,255,.48);
+}
+.opening-film-art:before{
+  inset:8px;
+  border:1px solid rgba(181,139,73,.55);
+  background:
+    linear-gradient(#b58b49,#b58b49) left 0 top 0/38px 2px no-repeat,
+    linear-gradient(#b58b49,#b58b49) left 0 top 0/2px 38px no-repeat,
+    linear-gradient(#b58b49,#b58b49) right 0 top 0/38px 2px no-repeat,
+    linear-gradient(#b58b49,#b58b49) right 0 top 0/2px 38px no-repeat,
+    linear-gradient(#b58b49,#b58b49) left 0 bottom 0/38px 2px no-repeat,
+    linear-gradient(#b58b49,#b58b49) left 0 bottom 0/2px 38px no-repeat,
+    linear-gradient(#b58b49,#b58b49) right 0 bottom 0/38px 2px no-repeat,
+    linear-gradient(#b58b49,#b58b49) right 0 bottom 0/2px 38px no-repeat;
+}
+.opening-film-art img{max-height:min(70svh,790px);background:#f5eedf}
+.opening-film-caption>b{color:#203b48}
+.opening-film-caption>b em,.opening-film-caption>span,.opening-film-caption p{color:#8b5360}
+.opening-film-caption>span,.opening-film-caption small{color:#94713d}
+.opening-film-index,.opening-film-cue{color:#94713d}
+
+/* Jewel-toned invitation sections with a consistent royal finish */
+.topbar{background:rgba(24,39,57,.9);border-bottom-color:rgba(213,183,123,.5)}
+.hero{background:#172d42}
+.hero-image{background-image:radial-gradient(ellipse at 50% 38%,rgba(205,164,91,.28),transparent 40%),linear-gradient(180deg,#172d42 0%,#24505a 52%,#6d4555 100%)}
+.hero-shade{background:linear-gradient(180deg,rgba(17,31,48,.24),rgba(17,31,48,.05) 40%,rgba(17,31,48,.78))}
+.hero h1 i,.hero-rule span,.scroll-cue i{color:#e4c17c;background:#c6a15b}
+.hero-kicker,.hero-rule b,.hero .eyebrow,.hero-quote{color:#f5e8ce}
+.hero-family{background:rgba(250,245,233,.94);border-color:#c6a15b;box-shadow:0 16px 40px rgba(10,25,39,.22)}
+.hero-family strong{color:#203b48}
+.hero-family span{color:#9a7440}
+.hero-family small{color:#65566a}
+.hero-family>b{color:#985567}
+.intro,.events,.rsvp{background:#f6f0e4}
+.intro:before,.events:before,.rsvp:before{border-color:rgba(160,121,62,.35)}
+.intro:after,.events:after,.rsvp:after{color:#b58b49}
+.intro-title h2 em,.section-heading h2 em,.family-title em,.rsvp h2 em{color:#8c4d62}
+.intro-copy p,.heading-note,.storybook-head>p:last-child{color:#655c69}
+.storybook{background:#e9e0d0;background-image:radial-gradient(ellipse at 12% 20%,rgba(185,145,76,.16),transparent 30%),radial-gradient(ellipse at 88% 80%,rgba(42,91,99,.13),transparent 32%)}
+.storybook-art,.memory-card{background:#fff9ec;border-color:#c6a15b}
+.storybook-caption,.memory-card figcaption span{color:#92713e}
+.storybook-caption span:nth-child(2),.memory-card figcaption span{color:#92566a}
+.countdown-band{background:#192f45;border-color:#c6a15b}
+.events{background:#f5efe3}
+.event-number,.function-card .timeline-date,.function-overline{color:#987440}
+.event-main h3,.function-card h3{color:#203d4b}
+.event-desc{color:#6c6270}
+.function-card{background:#fbf5e8;border-color:#c6a15b;box-shadow:0 16px 38px rgba(40,35,48,.12)}
+.function-card:before{border-color:rgba(174,132,65,.52)}
+.function-card-art{background:radial-gradient(ellipse at 50% 115%,rgba(207,171,105,.42),transparent 60%),linear-gradient(135deg,#e8dfd0,#f8f0df)}
+.sangeet-card .function-card-art{background:radial-gradient(ellipse at 50% 115%,#d9b78a,transparent 60%),linear-gradient(135deg,#e9dfd0,#f7eddf)}
+.haldi-card .function-card-art{background:radial-gradient(ellipse at 50% 115%,#e8d08d,transparent 60%),linear-gradient(135deg,#f0e4c5,#faf2df)}
+.wedding-card .function-card-art{background:radial-gradient(ellipse at 50% 115%,#c8a2a5,transparent 60%),linear-gradient(135deg,#e7d9d4,#f6eae2)}
+.function-time{color:#365d5d}
+.function-place{color:#706478}
+.function-attire{border-color:#d9c69f;color:#967344}
+.function-attire b{color:#315d59}
+.venue-card{background:#fbf6e9;border-color:#c6a15b;outline-color:rgba(174,132,65,.32)}
+.venue-card h3,.venue-card>p:nth-of-type(3){color:#203d4b}
+.venue-card>.eyebrow,.venue-card>p:nth-of-type(2){color:#936346}
+.venue-card blockquote{color:#6d6270}
+.family{background:#d9e0d9}
+.family-card{background:#faf4e7;border-color:#c6a15b}
+.family-card h3{color:#203d4b}
+.family-and,.family-flower{color:#96566a}
+.closing{background:#192f45}
+.closing-bg{background-image:radial-gradient(ellipse at 50% 20%,rgba(207,166,94,.25),transparent 45%),linear-gradient(140deg,#192f45,#28545a 55%,#49364c)}
+.closing h2 em,.closing .eyebrow{color:#e2c17f}
+.outline-button{border-color:#d7b66e;color:#fff4dc}
+.outline-button:hover{background:#d7b66e;color:#1b3044}
+.rsvp{background:#f6f0e4}
+.rsvp-details h3{color:#203d4b}
+.rsvp-details>a:not(.whatsapp-button){color:#765b70}
+.whatsapp-button{background:#203d4b;border-color:#c6a15b}
+.whatsapp-button:hover{color:#203d4b;background:#f6f0e4}
+footer{background:#17283d}
+.footer-monogram span,.footer-names span{color:#d6b36e}
+@media(max-width:760px){
+  .opening-film{padding:76px 18px 70px}
+  .opening-film-art{width:100%;max-width:100%;padding:12px}
+  .opening-film-art img{max-height:58svh}
+}
