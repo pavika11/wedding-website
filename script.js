@@ -101,3 +101,22 @@ if(openingVideo){
     },{once:true,passive:true});
   });
 }
+
+
+// Open the embroidered wedding curtains as the invitation hero scrolls into view.
+const curtainHero=document.querySelector('.hero');
+const curtainLeft=document.querySelector('.curtain-left');
+const curtainRight=document.querySelector('.curtain-right');
+const curtainTies=document.querySelectorAll('.curtain-tie');
+function moveWeddingCurtains(){
+ if(!curtainHero||!curtainLeft||!curtainRight)return;
+ const rect=curtainHero.getBoundingClientRect();
+ const progress=Math.max(0,Math.min(1,(window.innerHeight-rect.top)/(rect.height*.62)));
+ const travel=progress*112;
+ curtainLeft.style.transform='translateX(-'+travel+'%)';
+ curtainRight.style.transform='translateX('+travel+'%)';
+ curtainTies.forEach(tie=>{tie.style.opacity=String(Math.max(0,1-progress*1.8))});
+}
+window.addEventListener('scroll',moveWeddingCurtains,{passive:true});
+window.addEventListener('resize',moveWeddingCurtains);
+moveWeddingCurtains();
