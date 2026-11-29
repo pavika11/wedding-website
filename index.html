@@ -8,7 +8,7 @@
   <title>Pavika & Sahil — The Wedding Celebration</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -19,13 +19,11 @@
     <nav class="nav">
       <a href="#story">Our story</a><a href="#celebrations">Celebrations</a><a href="#rsvp">RSVP</a>
     </nav>
-    <button class="sound-toggle" id="soundToggle" aria-label="Play wedding song"><span class="sound-icon">♫</span><span class="sound-label">Play our song</span></button>
   </header>
 
   <main>
     <section class="opening-film" id="opening" aria-label="Our illustrated love story">
       <div class="opening-film-art"><video class="opening-film-video" src="assets/wedding002.mp4" autoplay playsinline preload="auto" aria-label="Pavika and Sahil wedding video"></video></div>
-      <button class="video-sound-prompt" id="videoSoundPrompt" type="button" hidden>♫ TAP TO PLAY WITH SOUND</button>
       <div class="opening-film-caption"><span>A LOVE STORY WE'VE LIVED</span><b>Pavika <em>&</em> Sahil</b><p>“A love story we've lived, a forever we're ready to begin.”</p><small>SCROLL TO OPEN OUR INVITATION</small></div>
       <a class="opening-film-cue" href="#home" aria-label="Continue to the wedding invitation">↓</a>
       <div class="opening-film-index">01 <span>/</span> 04</div>
@@ -47,7 +45,7 @@
 
   <footer><a class="footer-monogram" href="#home">P <i>&</i> S</a><p>MADE WITH LOVE, FOR THE PEOPLE WE LOVE MOST.</p><a href="#home" class="back-top">BACK TO TOP ↑</a><div class="footer-names">Pavika <span>&</span> Sahil</div></footer>
 
-  <div class="music-frame" aria-hidden="true"><iframe id="musicFrame" title="Pavika and Sahil wedding song" width="0" height="0" src="https://www.youtube-nocookie.com/embed/wlC_eFbxwDo?start=5&enablejsapi=1" allow="autoplay; encrypted-media"></iframe></div>
+  <div class="music-frame" aria-hidden="true"><iframe id="musicFrame" title="Pavika and Sahil wedding song" width="0" height="0" src="https://www.youtube-nocookie.com/embed/wlC_eFbxwDo?autoplay=1&start=5&enablejsapi=1&playsinline=1&mute=0" allow="autoplay; encrypted-media"></iframe></div>
   <script src="script.js"></script>
 </body>
 </html>
