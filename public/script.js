@@ -48,11 +48,16 @@ if(scratchCard&&scratchCanvas){
   const rect=scratchCard.getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
   scratchCanvas.width=Math.max(1,Math.round(rect.width*dpr));scratchCanvas.height=Math.max(1,Math.round(rect.height*dpr));
   ctx.setTransform(dpr,0,0,dpr,0,0);
-  const g=ctx.createLinearGradient(0,0,rect.width,rect.height);g.addColorStop(0,'#9d7650');g.addColorStop(.5,'#c5a879');g.addColorStop(1,'#806746');
+  const g=ctx.createLinearGradient(0,0,rect.width,rect.height);
+  g.addColorStop(0,'#8f5b20');g.addColorStop(.18,'#d8ad55');g.addColorStop(.42,'#f4d98c');g.addColorStop(.68,'#bd8736');g.addColorStop(1,'#754719');
   ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
-  ctx.strokeStyle='rgba(255,246,220,.45)';ctx.lineWidth=1;
-  for(let x=-rect.height;x<rect.width;x+=18){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+rect.height,rect.height);ctx.stroke()}
-  ctx.fillStyle='#fff1d4';ctx.font='600 11px DM Sans, sans-serif';ctx.textAlign='center';ctx.letterSpacing='3px';ctx.fillText('SCRATCH',rect.width/2,rect.height/2+4);
+  ctx.fillStyle='rgba(255,241,194,.12)';
+  for(let y=0;y<rect.height;y+=4)ctx.fillRect(0,y,rect.width,1);
+  ctx.strokeStyle='rgba(255,238,185,.9)';ctx.lineWidth=1.2;ctx.strokeRect(12,12,rect.width-24,rect.height-24);
+  ctx.strokeStyle='rgba(83,48,15,.55)';ctx.lineWidth=1;ctx.strokeRect(17,17,rect.width-34,rect.height-34);
+  ctx.fillStyle='rgba(255,242,197,.9)';ctx.font='16px Georgia,serif';ctx.textAlign='center';
+  ctx.fillText('✦',30,38);ctx.fillText('✦',rect.width-30,38);ctx.fillText('✦',30,rect.height-24);ctx.fillText('✦',rect.width-30,rect.height-24);
+  ctx.fillStyle='#fff4d5';ctx.font='600 12px DM Sans, sans-serif';ctx.letterSpacing='4px';ctx.shadowColor='rgba(54,29,8,.55)';ctx.shadowBlur=5;ctx.fillText('SCRATCH',rect.width/2,rect.height/2+5);ctx.shadowBlur=0;
  };
  paintCover();window.addEventListener('resize',paintCover);
  const scratch=(e)=>{if(!drawing)return;const r=scratchCanvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill();erased++;if(erased>35)revealDate()};
