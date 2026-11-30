@@ -3231,3 +3231,64 @@ body *:not(#force-normal-italics)::after {
 .hero .hero-quote span {
   font-style: normal !important;
 }
+
+
+/* Scratch card redesigned as a metallic golden ticket */
+.events .scratch-card{
+  width:min(100%,560px)!important;
+  height:270px!important;
+  margin:26px auto 0!important;
+  border:2px solid #9a681f!important;
+  border-radius:12px!important;
+  background:linear-gradient(135deg,#754719,#d9ad55 24%,#f6df9b 48%,#bd8736 72%,#754719)!important;
+  box-shadow:0 20px 48px rgba(73,43,14,.24),inset 0 0 0 5px rgba(255,235,174,.34)!important;
+}
+.events .scratch-card:before{
+  content:""!important;
+  position:absolute!important;
+  inset:10px!important;
+  z-index:2!important;
+  border:1px dashed rgba(255,244,205,.9)!important;
+  border-radius:5px!important;
+  pointer-events:none!important;
+}
+.events .scratch-card:after{
+  content:""!important;
+  position:absolute!important;
+  z-index:2!important;
+  left:50%!important;
+  top:0!important;
+  bottom:0!important;
+  border-left:1px dashed rgba(91,54,16,.35)!important;
+  pointer-events:none!important;
+}
+.events .scratch-under{
+  background:radial-gradient(ellipse at center,#fff1c4 0%,#e8c779 58%,#c18b3c 100%)!important;
+  color:#5b3516!important;
+  padding:28px!important;
+}
+.events .scratch-under strong{
+  color:#673c17!important;
+  font:500 clamp(48px,8vw,76px)/1 var(--serif)!important;
+  letter-spacing:.025em!important;
+  margin:12px 0 7px!important;
+}
+.events .scratch-under em{
+  color:#87551e!important;
+  font:600 12px var(--sans)!important;
+  letter-spacing:.32em!important;
+}
+.events .scratch-layer{
+  z-index:1!important;
+  border-radius:10px!important;
+}
+.events .scratch-instruction{
+  z-index:3!important;
+  color:#fff4d5!important;
+  font:700 12px var(--sans)!important;
+  letter-spacing:.42em!important;
+  text-shadow:0 2px 5px rgba(54,29,8,.7)!important;
+}
+@media(max-width:760px){
+  .events .scratch-card{height:230px!important}
+}
