@@ -76,7 +76,7 @@ const invitationConfigReady = fetch('/api/config', { headers: { Accept: 'applica
       el.textContent = config.parents?.[key] || '';
     });
     document.querySelectorAll('[data-contact]').forEach(el => {
-      const number = String(config.contacts?.[el.dataset.contact] || '').replace(/\\D/g, '');
+      const number = String(config.contacts?.[el.dataset.contact] || '').replace(/\D/g, '');
       if (!number) { el.hidden = true; return; }
       const local = number.startsWith('91') ? number.slice(2) : number;
       el.textContent = local;
@@ -94,7 +94,7 @@ const rsvpForm=document.getElementById('rsvpForm');
 if(rsvpForm)rsvpForm.addEventListener('submit',async e=>{
   e.preventDefault();
   const config = await invitationConfigReady;
-  const number = String(config?.contacts?.pavika || '').replace(/\\D/g, '');
+  const number = String(config?.contacts?.pavika || '').replace(/\D/g, '');
   if (!number) { alert('RSVP contact details are temporarily unavailable. Please try again later.'); return; }
   const f=new FormData(rsvpForm);
   const msg=['Wedding RSVP for Pavika & Sahil','Name: '+f.get('name'),'Phone: '+(f.get('phone')||'Not provided'),'Email: '+(f.get('email')||'Not provided'),'Guests: '+f.get('guests'),'Attendance: '+f.get('attendance'),'Message: '+(f.get('message')||'None')].join(String.fromCharCode(10));
