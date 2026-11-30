@@ -52,7 +52,7 @@ if(scratchCard&&scratchCanvas){
   ctx.fillStyle=g;ctx.fillRect(0,0,rect.width,rect.height);
   ctx.strokeStyle='rgba(255,246,220,.45)';ctx.lineWidth=1;
   for(let x=-rect.height;x<rect.width;x+=18){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+rect.height,rect.height);ctx.stroke()}
-  ctx.fillStyle='#fff1d4';ctx.font='10px DM Sans, sans-serif';ctx.textAlign='center';ctx.letterSpacing='2px';ctx.fillText('A LITTLE SURPRISE',rect.width/2,rect.height/2-10);ctx.font='9px DM Sans, sans-serif';ctx.fillText('SCRATCH TO REVEAL',rect.width/2,rect.height/2+15);
+  ctx.fillStyle='#fff1d4';ctx.font='600 11px DM Sans, sans-serif';ctx.textAlign='center';ctx.letterSpacing='3px';ctx.fillText('SCRATCH',rect.width/2,rect.height/2+4);
  };
  paintCover();window.addEventListener('resize',paintCover);
  const scratch=(e)=>{if(!drawing)return;const r=scratchCanvas.getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;ctx.globalCompositeOperation='destination-out';ctx.beginPath();ctx.arc(x,y,24,0,Math.PI*2);ctx.fill();erased++;if(erased>35)revealDate()};
