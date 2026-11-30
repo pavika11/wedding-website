@@ -160,6 +160,13 @@ if(rsvpForm)rsvpForm.addEventListener('submit',async e=>{
         const result = video.play();
         if (result?.catch) result.catch(() => {});
       };
+      // Keep the opening film playing: restart from the existing 5-second in-point
+      // whenever it reaches the end, rather than stopping after one pass.
+      video.addEventListener('ended', () => {
+        try { video.currentTime = 5; } catch (e) {}
+        const replay = video.play();
+        if (replay?.catch) replay.catch(() => {});
+      });
       if (video.readyState >= 1) play();
       else video.addEventListener('loadedmetadata', play, { once: true });
     }
